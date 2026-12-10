@@ -1,274 +1,311 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>오늘마감 단독특가</title>
+  <title>today.magam — 오늘마감 단독특가</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
     :root {
-      --bg: #f6f6f4;
-      --surface: #ffffff;
-      --surface-soft: #efeeea;
-      --text: #151618;
-      --muted: #6b6f76;
-      --line: rgba(21, 22, 24, 0.08);
-      --accent: #e0352b;
-      --accent-soft: rgba(224, 53, 43, 0.1);
-      --badge-bg: #151618;
-      --badge-text: #ffffff;
-      --shadow: 0 10px 28px rgba(18, 20, 24, 0.06);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #111215;
-        --surface: #1b1d22;
-        --surface-soft: #252830;
-        --text: #f3f4f6;
-        --muted: #9ca3af;
-        --line: rgba(255, 255, 255, 0.09);
-        --accent: #ff5449;
-        --accent-soft: rgba(255, 84, 73, 0.16);
-        --badge-bg: #f3f4f6;
-        --badge-text: #111215;
-        --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-      }
+      --bg: #ffffff;
+      --surface: #f7f7f8;
+      --text: #111111;
+      --text-sub: #66666b;
+      --text-muted: #9a9aa0;
+      --line: #ebebee;
+      --accent: #e02d26;
+      --btn: #111111;
+      --btn-hover: #262629;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      background: var(--bg);
+    html, body {
+      background: #f4f4f6;
       color: var(--text);
-      line-height: 1.45;
-      padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+      font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
       -webkit-font-smoothing: antialiased;
+      line-height: 1.4;
     }
-    .wrap {
-      max-width: 680px;
+    .shell {
+      max-width: 440px;
+      min-height: 100dvh;
       margin: 0 auto;
-    }
-    .header {
-      text-align: center;
-      padding: 12px 4px 20px;
-    }
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-    }
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px var(--accent-soft);
-    }
-    .title {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-    }
-    .subtitle {
-      margin-top: 6px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .countdown-bar {
-      margin: 0 auto 20px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 11px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .countdown-time {
-      font-family: "JetBrains Mono", monospace;
-      font-weight: 700;
-      color: var(--accent);
-      font-size: 14px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-    @media (min-width: 620px) {
-      .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
+      background: var(--bg);
+      padding: 0 20px calc(40px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
     }
-    .thumb-wrap {
-      position: relative;
-      aspect-ratio: 4 / 3;
-      background: var(--surface-soft);
-      overflow: hidden;
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0 16px;
+      border-bottom: 1px solid var(--line);
     }
-    .thumb-wrap img {
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-sub);
+      letter-spacing: -0.01em;
+    }
+    .timer-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: #fff2f1;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 20px 0 12px;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .section-date {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .item {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+    .thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.25s ease;
     }
-    .tag {
+    .item:hover .thumb img {
+      transform: scale(1.015);
+    }
+    .index-tag {
       position: absolute;
       top: 12px;
       left: 12px;
-      background: var(--badge-bg);
-      color: var(--badge-text);
+      background: rgba(17, 17, 17, 0.84);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
       font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 4px 9px;
+      border-radius: 5px;
+    }
+    .info {
+      padding: 14px 2px 0;
+    }
+    .cat {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .name {
+      margin-top: 4px;
+      font-size: 19px;
       font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+    .spec {
+      margin-top: 4px;
+      font-size: 13.5px;
+      color: var(--text-sub);
       letter-spacing: -0.01em;
     }
-    .tag-hot {
-      background: var(--accent);
-      color: #fff;
-    }
-    .body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
-    .prod-title {
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .prod-desc {
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .price-row {
+    .price-line {
+      margin-top: 12px;
       display: flex;
       align-items: baseline;
-      gap: 8px;
-      margin-top: 2px;
+      gap: 7px;
     }
-    .price-orig {
-      font-size: 13px;
-      color: var(--muted);
-      text-decoration: line-through;
-    }
-    .price-sale {
+    .rate {
       font-size: 20px;
       font-weight: 800;
       color: var(--accent);
       letter-spacing: -0.02em;
     }
-    .meta {
-      font-size: 12px;
-      color: var(--muted);
+    .sale {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
     }
-    .cta-btn {
-      margin-top: auto;
+    .orig {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+    .cta {
+      margin-top: 14px;
+      width: 100%;
+      height: 50px;
+      border-radius: 10px;
+      background: var(--btn);
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      transition: opacity 0.15s ease;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      transition: background 0.15s ease;
     }
-    .cta-btn:active { opacity: 0.85; }
-    .footer {
-      margin-top: 26px;
+    .item:active .cta, .item:hover .cta {
+      background: var(--btn-hover);
+    }
+    .benefit {
+      margin-top: 9px;
       text-align: center;
       font-size: 12px;
-      color: var(--muted);
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
+    }
+    .footer {
+      margin-top: auto;
+      padding-top: 36px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .footer a {
+      color: var(--text-sub);
+      text-decoration: none;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="header">
-      <div class="live-pill">
-        <span class="live-dot"></span>
-        <span>@today.magam · 오늘마감 단독특가</span>
-      </div>
-      <h1 class="title">오늘만 열리는 특가 모음</h1>
-      <p class="subtitle">릴스에서 보신 바로 그 상품, 앱 설치 없이 웹에서 바로 결제돼요</p>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="https://www.instagram.com/today.magam/" target="_blank" rel="noopener noreferrer">
+        <img class="avatar" src="profile_icon.png" alt="today.magam" />
+        <div class="brand-meta">
+          <span class="brand-name">today.magam</span>
+          <span class="brand-sub">매일 자정 마감 · 단독 특가</span>
+        </div>
+      </a>
+      <div class="timer-chip" id="timer">마감 --:--:--</div>
     </header>
 
-    <div class="countdown-bar">
-      <span>오늘 자정 특가 마감까지</span>
-      <span class="countdown-time" id="timer">--:--:--</span>
+    <div class="section-head">
+      <span class="section-label">Today's Pick</span>
+      <span class="section-date" id="today-date"></span>
     </div>
 
-    <main class="grid" id="product-grid"></main>
+    <main class="list" id="product-list"></main>
 
     <footer class="footer">
-      매일 1건씩 새로운 마감특가 상품이 업데이트됩니다 · @today.magam
+      <span>TODAY.MAGAM SELECT</span>
+      <a href="https://www.instagram.com/today.magam/" target="_blank" rel="noopener noreferrer">@today.magam</a>
     </footer>
   </div>
 
   <script>
     const PRODUCTS = [
       {
-        id: "body-dryer-01",
-        badge: "오늘의 메인특가",
-        hot: true,
+        code: "01 · TODAY",
+        category: "BATH & LIVING",
         image: "prod_bodydryer.jpg",
-        title: "올라가면 자동 ON · 발판 바디드라이기",
-        desc: "발가락으로 바람세기 조절 · 분리형 발판 물세척 · 1분 뽀송 건조",
-        origPrice: "16만 원대",
+        title: "스탠드 발판 바디드라이기",
+        spec: "자동 ON/OFF · 발가락 바람세기 조절 · 분리 물세척",
+        discount: "51%",
         salePrice: "79,000원",
-        meta: "무료배송 · 평일 23시 이전 결제 시 당일출고",
+        origPrice: "160,000원",
+        benefit: "무료배송 · 별도 앱 설치 없이 웹 바로 결제",
         url: "https://link.catchsell.co.kr/PxAyd5PS"
       }
     ];
 
-    const grid = document.getElementById("product-grid");
-    grid.innerHTML = PRODUCTS.map((p) => `
-      <article class="card">
-        <div class="thumb-wrap">
-          <img src="${p.image}" alt="${p.title}" loading="lazy" />
-          <span class="tag ${p.hot ? "tag-hot" : ""}">${p.badge}</span>
+    const list = document.getElementById("product-list");
+    list.innerHTML = PRODUCTS.map((p) => `
+      <a class="item" href="${p.url}" target="_blank" rel="noopener noreferrer">
+        <div class="thumb">
+          <img src="${p.image}" alt="${p.title}" />
+          <span class="index-tag">${p.code}</span>
         </div>
-        <div class="body">
-          <h2 class="prod-title">${p.title}</h2>
-          <p class="prod-desc">${p.desc}</p>
-          <div class="price-row">
-            <span class="price-orig">${p.origPrice}</span>
-            <span class="price-sale">${p.salePrice}</span>
+        <div class="info">
+          <div class="cat">${p.category}</div>
+          <h1 class="name">${p.title}</h1>
+          <p class="spec">${p.spec}</p>
+          <div class="price-line">
+            <span class="rate">${p.discount}</span>
+            <span class="sale">${p.salePrice}</span>
+            <span class="orig">${p.origPrice}</span>
           </div>
-          <p class="meta">${p.meta}</p>
-          <a class="cta-btn" href="${p.url}" target="_blank" rel="noopener noreferrer">
-            오늘 단독 특가 바로가기 →
-          </a>
+          <div class="cta">
+            <span>최저가 바로 구매하기</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="benefit">${p.benefit}</p>
         </div>
-      </article>
+      </a>
     `).join("");
+
+    const d = new Date();
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const dd = String(d.getDate()).padStart(2, "0");
+    document.getElementById("today-date").textContent = `${d.getFullYear()}.${mm}.${dd}`;
 
     function updateTimer() {
       const now = new Date();
@@ -278,7 +315,7 @@
       const h = String(Math.floor(diff / 3600)).padStart(2, "0");
       const m = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
       const s = String(diff % 60).padStart(2, "0");
-      document.getElementById("timer").textContent = `${h}:${m}:${s}`;
+      document.getElementById("timer").textContent = `마감 ${h}:${m}:${s}`;
     }
     updateTimer();
     setInterval(updateTimer, 1000);
