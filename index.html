@@ -262,6 +262,19 @@
   <script>
     const PRODUCTS = [
       {
+        code: "NO. 04 · TODAY",
+        no: "04",
+        category: "CAMERA & GADGET",
+        image: "no04.jpg",
+        title: "[엑스트라] 스냅-X12 미니 레트로 카메라",
+        spec: "약 41g · 1.54인치 IPS 화면 · 전면·후면 듀얼 렌즈 · 컬러 5가지",
+        discount: "",
+        salePrice: "34,800원",
+        origPrice: "",
+        benefit: "배송비 3,500원 · 한진택배 · 평일 오후 3시 이전 주문 시 당일출고",
+        url: "https://link.catchsell.co.kr/CjqE9P4C"
+      },
+      {
         code: "NO. 03 · TODAY",
         no: "03",
         category: "FOOD & GROCERY",
@@ -314,9 +327,9 @@
           <h1 class="name">${p.title}</h1>
           <p class="spec">${p.spec}</p>
           <div class="price-line">
-            <span class="rate">${p.discount}</span>
+            ${p.discount ? `<span class="rate">${p.discount}</span>` : ""}
             <span class="sale">${p.salePrice}</span>
-            <span class="orig">${p.origPrice}</span>
+            ${p.origPrice ? `<span class="orig">${p.origPrice}</span>` : ""}
           </div>
           <div class="cta">
             <span>오늘마감 단독특가 구매하기</span>
