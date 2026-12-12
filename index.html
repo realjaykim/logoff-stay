@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>today.magam — 오늘마감 단독특가</title>
+  <meta name="description" content="매일 자정 마감되는 단독특가. 비회원 주문 가능, 네이버페이·카카오페이·토스페이 간편결제." />
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <meta name="theme-color" content="#ffffff" />
@@ -87,6 +88,35 @@
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.01em;
     }
+    .trust {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: #fafafa;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .trust-k {
+      flex: none;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      padding-right: 10px;
+      border-right: 1px solid #e2e2e6;
+    }
+    .trust-v {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+    .trust-v strong {
+      font-weight: 700;
+      color: var(--text);
+    }
     .section-head {
       display: flex;
       align-items: baseline;
@@ -147,6 +177,30 @@
       padding: 4px 9px;
       border-radius: 5px;
     }
+    .flag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      padding: 4px 8px;
+      border-radius: 5px;
+      backdrop-filter: blur(6px);
+    }
+    .flag i {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: block;
+    }
     .info {
       padding: 14px 2px 0;
     }
@@ -193,6 +247,16 @@
       color: var(--text-muted);
       text-decoration: line-through;
     }
+    .ship {
+      margin-top: 5px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      letter-spacing: -0.01em;
+    }
+    .ship.free {
+      color: var(--text);
+      font-weight: 600;
+    }
     .cta {
       margin-top: 14px;
       width: 100%;
@@ -212,8 +276,19 @@
     .item:active .cta, .item:hover .cta {
       background: var(--btn-hover);
     }
-    .benefit {
+    .pay {
       margin-top: 9px;
+      text-align: center;
+      font-size: 11.5px;
+      color: #5a5a60;
+      letter-spacing: -0.01em;
+    }
+    .pay b {
+      font-weight: 700;
+      color: var(--text);
+    }
+    .benefit {
+      margin-top: 4px;
       text-align: center;
       font-size: 12px;
       color: var(--text-muted);
@@ -234,6 +309,26 @@
       text-decoration: none;
       font-weight: 600;
     }
+    .dbg {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--text-sub);
+      line-height: 1.7;
+    }
+    .dbg h2 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .dbg .dbg-note {
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
   </style>
 </head>
 <body>
@@ -248,6 +343,11 @@
       </a>
       <div class="timer-chip" id="timer">마감 --:--:--</div>
     </header>
+
+    <div class="trust" role="note">
+      <span class="trust-k">결제 안내</span>
+      <span class="trust-v">비회원 주문 가능 · 네이버페이 · 카카오페이 · 토스페이 <strong>10초 결제</strong></span>
+    </div>
 
     <div class="section-head">
       <span class="section-label">Today's Pick</span>
@@ -274,7 +374,9 @@
         discount: "",
         salePrice: "7,900원",
         origPrice: "",
-        benefit: "배송비 3,500원 · 장바구니 묶음배송 가능 · 영업일 1~3일 발송 · 냉장 6일/냉동 1년",
+        ship: "1통 7,900원 + 배송비 3,500원 · 2통 이상 묶음배송 가능",
+        benefit: "영업일 1~3일 발송 · 냉장 6일 / 냉동 1년",
+        flag: "오늘 가장 많이 보는 상품",
         url: "https://link.catchsell.co.kr/-QnI6kdL"
       },
       {
@@ -287,7 +389,9 @@
         discount: "",
         salePrice: "34,800원",
         origPrice: "",
-        benefit: "배송비 3,500원 · 한진택배 · 평일 오후 3시 이전 주문 시 당일출고",
+        ship: "배송비 3,500원 · 한진택배",
+        benefit: "평일 오후 3시 이전 주문 시 당일출고",
+        flag: "",
         url: "https://link.catchsell.co.kr/CjqE9P4C"
       },
       {
@@ -300,7 +404,9 @@
         discount: "63%",
         salePrice: "25,750원",
         origPrice: "69,900원",
-        benefit: "배송비 4,500원 · 평일 09:30 이전 주문 당일출고",
+        ship: "배송비 4,500원",
+        benefit: "평일 09:30 이전 주문 시 당일출고",
+        flag: "",
         url: "https://link.catchsell.co.kr/7o1PcVGz"
       },
       {
@@ -313,7 +419,9 @@
         discount: "15%",
         salePrice: "169,000원",
         origPrice: "199,000원",
-        benefit: "무료배송 · 평일 23시 이전 당일출고",
+        ship: "무료배송",
+        benefit: "평일 23시 이전 주문 시 당일출고",
+        flag: "",
         url: "https://link.catchsell.co.kr/H7Q2Ak49"
       },
       {
@@ -326,17 +434,22 @@
         discount: "51%",
         salePrice: "79,000원",
         origPrice: "160,000원",
-        benefit: "무료배송 · 별도 앱 설치 없이 웹 바로 결제",
+        ship: "무료배송",
+        benefit: "설치 없이 바로 사용 · 분리 세척 가능",
+        flag: "",
         url: "https://link.catchsell.co.kr/PxAyd5PS"
       }
     ];
 
+    const payLine = '비회원 주문 가능 · 네이버페이 · 카카오페이 · 토스페이 <b>10초 결제</b>';
+
     const list = document.getElementById("product-list");
     list.innerHTML = PRODUCTS.map((p) => `
-      <a class="item" href="${p.url}" target="_blank" rel="noopener noreferrer">
+      <a class="item" href="${p.url}" rel="noopener" data-no="${p.no}">
         <div class="thumb">
           <img src="${p.image}" alt="${p.title}" />
           <span class="index-tag">${p.code}</span>
+          ${p.flag ? `<span class="flag"><i></i>${p.flag}</span>` : ""}
         </div>
         <div class="info">
           <div class="cat">${p.category}</div>
@@ -347,16 +460,59 @@
             <span class="sale">${p.salePrice}</span>
             ${p.origPrice ? `<span class="orig">${p.origPrice}</span>` : ""}
           </div>
+          <p class="ship${p.ship === "무료배송" ? " free" : ""}">${p.ship}</p>
           <div class="cta">
             <span>오늘마감 단독특가 구매하기</span>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
+          <p class="pay">${payLine}</p>
           <p class="benefit">${p.benefit}</p>
         </div>
       </a>
     `).join("");
+
+    // 상품 링크 클릭 기록 — 이 기기(localStorage)에만 남는 카운터.
+    // 캐치셀 단축 링크가 쿼리(UTM)를 302 Location에서 버리므로 링크 자체는 원본을 유지한다.
+    const CLICK_KEY = "magam_clicks_v1";
+    function readClicks() {
+      try {
+        const raw = localStorage.getItem(CLICK_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+    function logClick(no) {
+      try {
+        const data = readClicks();
+        const cur = data[no] || { n: 0, last: "" };
+        cur.n += 1;
+        cur.last = new Date().toISOString();
+        data[no] = cur;
+        localStorage.setItem(CLICK_KEY, JSON.stringify(data));
+      } catch (e) {
+        /* 저장이 막힌 브라우저에서는 이동만 한다 */
+      }
+    }
+    list.addEventListener("click", (e) => {
+      const a = e.target.closest ? e.target.closest("a.item") : null;
+      if (a && a.dataset.no) logClick(a.dataset.no);
+    });
+
+    // ?clicks=1 로 열면 이 기기에 기록된 클릭 수를 볼 수 있다(검증용).
+    if (/[?&]clicks=1/.test(location.search)) {
+      const data = readClicks();
+      const rows = PRODUCTS.map((p) => {
+        const c = data[p.no];
+        return `<div>NO. ${p.no} — ${c ? c.n + "회" : "0회"}${c && c.last ? ` · 최근 ${c.last.slice(5, 16).replace("T", " ")}` : ""}</div>`;
+      }).join("");
+      const box = document.createElement("section");
+      box.className = "dbg";
+      box.innerHTML = `<h2>Click Log (this device)</h2>${rows}<p class="dbg-note">이 카운터는 이 브라우저에만 저장됩니다. 전체 유입 측정은 캐치셀 마이링크 통계로 확인하세요.</p>`;
+      document.querySelector(".shell").insertBefore(box, document.querySelector(".footer"));
+    }
 
     const d = new Date();
     const mm = String(d.getMonth() + 1).padStart(2, "0");
