@@ -506,7 +506,11 @@
       const data = readClicks();
       const rows = PRODUCTS.map((p) => {
         const c = data[p.no];
-        return `<div>NO. ${p.no} — ${c ? c.n + "회" : "0회"}${c && c.last ? ` · 최근 ${c.last.slice(5, 16).replace("T", " ")}` : ""}</div>`;
+        const dt = c && c.last ? new Date(c.last) : null;
+        const when = dt && !isNaN(dt)
+          ? dt.toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false })
+          : "";
+        return `<div>NO. ${p.no} — ${c ? c.n + "회" : "0회"}${when ? ` · 최근 ${when}` : ""}</div>`;
       }).join("");
       const box = document.createElement("section");
       box.className = "dbg";
