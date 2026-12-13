@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>today.magam — 오늘마감 단독특가</title>
   <meta name="description" content="매일 자정 마감되는 단독특가. 비회원 주문 가능, 네이버페이·카카오페이·토스페이 간편결제." />
+  <link rel="canonical" href="https://realjaykim.github.io/today-magam/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="today.magam" />
+  <meta property="og:title" content="오늘마감 — 오늘 자정 마감되는 단독특가" />
+  <meta property="og:description" content="매일 자정 마감되는 단독특가. 비회원 주문 가능, 네이버페이·카카오페이·토스페이 10초 결제." />
+  <meta property="og:url" content="https://realjaykim.github.io/today-magam/" />
+  <meta property="og:image" content="https://realjaykim.github.io/today-magam/profile_icon.png" />
+  <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <meta name="theme-color" content="#ffffff" />
@@ -265,18 +273,49 @@
       color: var(--text-muted);
       text-decoration: line-through;
     }
-    .ship {
-      margin-top: 5px;
+    .ship-row {
+      margin-top: 11px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      background: #fafafa;
+      border: 1px solid var(--line);
+      border-radius: 8px;
       font-size: 12.5px;
-      color: var(--text-sub);
       letter-spacing: -0.01em;
+      line-height: 1.3;
     }
-    .ship.free {
+    .ship-row .k {
+      flex: none;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .ship-row .v {
+      flex: none;
+      font-weight: 700;
       color: var(--text);
-      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .ship-row.free .v {
+      background: var(--text);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .ship-row .n {
+      color: var(--text-sub);
+      font-size: 11.5px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .cta {
-      margin-top: 14px;
+      margin-top: 12px;
       width: 100%;
       height: 50px;
       border-radius: 10px;
@@ -317,9 +356,60 @@
       letter-spacing: -0.01em;
       word-break: keep-all;
     }
+    /* ?no=06 으로 들어온 상품 카드 강조 */
+    .item.is-target {
+      padding: 12px;
+      border: 1px solid #f2d5d3;
+      border-radius: 16px;
+      background: #fffdfd;
+      box-shadow: 0 10px 24px rgba(17, 17, 17, 0.035);
+    }
+    .target-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--accent);
+      background: #fff2f1;
+      padding: 4px 8px;
+      border-radius: 5px;
+    }
+    .target-badge i {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: block;
+    }
+    .list-sep {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .list-sep::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+    .disclosure {
+      margin-top: 28px;
+      font-size: 11px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
+    }
     .footer {
       margin-top: auto;
-      padding-top: 36px;
+      padding-top: 28px;
       border-top: 1px solid var(--line);
       display: flex;
       align-items: center;
@@ -379,6 +469,8 @@
 
     <main class="list" id="product-list"></main>
 
+    <p class="disclosure">이 페이지의 상품 링크는 제휴(어필리에이트) 링크로, 구매 시 일정 수수료를 받을 수 있습니다. 판매·배송·교환은 판매처 기준입니다.</p>
+
     <footer class="footer">
       <span>TODAY.MAGAM SELECT</span>
       <a href="https://www.instagram.com/today.magam/" target="_blank" rel="noopener noreferrer">@today.magam</a>
@@ -397,7 +489,7 @@
         discount: "",
         salePrice: "22,900원",
         origPrice: "",
-        ship: "무료배송",
+        shipFree: true,
         benefit: "평일 오후 11시 이전 결제 시 당일출고 · KC 안전인증",
         flag: "",
         url: "https://link.catchsell.co.kr/69qAsuNI"
@@ -412,7 +504,8 @@
         discount: "",
         salePrice: "7,900원",
         origPrice: "",
-        ship: "배송비 3,500원 · 2통 이상 묶음배송 가능",
+        shipFee: "3,500원",
+        shipNote: "2통 이상 묶음배송 가능",
         benefit: "영업일 1~3일 발송 · 냉장 6일 / 냉동 1년",
         flag: "오늘 가장 많이 보는 상품",
         url: "https://link.catchsell.co.kr/-QnI6kdL"
@@ -427,7 +520,8 @@
         discount: "",
         salePrice: "34,800원",
         origPrice: "",
-        ship: "배송비 3,500원 · 한진택배",
+        shipFee: "3,500원",
+        shipNote: "한진택배",
         benefit: "평일 오후 3시 이전 주문 시 당일출고",
         flag: "",
         url: "https://link.catchsell.co.kr/CjqE9P4C"
@@ -442,7 +536,8 @@
         discount: "63%",
         salePrice: "25,750원",
         origPrice: "69,900원",
-        ship: "배송비 4,500원",
+        shipFee: "4,500원",
+        shipNote: "",
         benefit: "평일 09:30 이전 주문 시 당일출고",
         flag: "",
         url: "https://link.catchsell.co.kr/7o1PcVGz"
@@ -457,7 +552,7 @@
         discount: "15%",
         salePrice: "169,000원",
         origPrice: "199,000원",
-        ship: "무료배송",
+        shipFree: true,
         benefit: "평일 23시 이전 주문 시 당일출고",
         flag: "",
         url: "https://link.catchsell.co.kr/H7Q2Ak49"
@@ -472,7 +567,7 @@
         discount: "51%",
         salePrice: "79,000원",
         origPrice: "160,000원",
-        ship: "무료배송",
+        shipFree: true,
         benefit: "설치 없이 바로 사용 · 분리 세척 가능",
         flag: "",
         url: "https://link.catchsell.co.kr/PxAyd5PS"
@@ -491,24 +586,154 @@
       return title.replace(/ \(([^)]+)\)$/, ' <span class="nw">($1)</span>');
     }
 
+    /* ── 유입 · 클릭 추적 ─────────────────────────────────────────────
+       · GA4 측정 ID(예: G-XXXXXXX)를 아래 한 줄에 넣으면 구글 애널리틱스로
+         바로 전송된다. 비워 두면 외부 요청을 전혀 보내지 않는다.
+       · 자체 수집 서버가 생기면 BEACON_ENDPOINT에 주소를 넣는 순간
+         navigator.sendBeacon 으로 같은 이벤트가 전송된다.
+       · 어느 쪽도 없어도 이 기기(localStorage)에 기록이 남아
+         ?clicks=1 로 확인할 수 있다.
+       · 바깥 스크립트에서 받아 쓰려면 window.__todayMagamTrack(name, data)
+         를 호출하거나 document 에 "todaymagam:track" 이벤트를 걸면 된다.
+       ──────────────────────────────────────────────────────────────── */
+    const GA4_MEASUREMENT_ID = "";
+    const BEACON_ENDPOINT = "";
+    const LOG_KEY = "magam_log_v2";
+    const LOG_MAX = 300;
+    const SOURCE_KEYS = ["ig", "yt", "th", "dmpop"];
+
+    function readLog() {
+      try {
+        const raw = localStorage.getItem(LOG_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLog(ev) {
+      try {
+        const arr = readLog();
+        arr.push(ev);
+        while (arr.length > LOG_MAX) arr.shift();
+        localStorage.setItem(LOG_KEY, JSON.stringify(arr));
+      } catch (e) {
+        /* 저장이 막힌 브라우저에서는 전송·이동만 한다 */
+      }
+    }
+
+    function initAnalytics() {
+      if (!GA4_MEASUREMENT_ID) return;
+      try {
+        const s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_MEASUREMENT_ID);
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag("js", new Date());
+        window.gtag("config", GA4_MEASUREMENT_ID, { send_page_view: false });
+      } catch (e) {
+        /* 스크립트 삽입이 막혀도 페이지 동작에는 영향 없음 */
+      }
+    }
+
+    function todayMagamTrack(name, data) {
+      const extra = data || {};
+      const no = extra.no || CTX.no || "";
+      const payload = {
+        event: name,
+        ts: new Date().toISOString(),
+        src: CTX.source,
+        no: no,
+        pos: extra.pos || 0,
+        medium: CTX.medium,
+        campaign: CTX.campaign
+      };
+      try {
+        if (GA4_MEASUREMENT_ID) {
+          if (!window.gtag) initAnalytics();
+          if (typeof window.gtag === "function") {
+            window.gtag("event", name, { source_channel: CTX.source, product_no: no, position: payload.pos });
+          }
+        }
+      } catch (e) { /* 측정 실패가 구매를 막지 않게 */ }
+      try {
+        if (BEACON_ENDPOINT && navigator.sendBeacon) {
+          const body = new Blob([JSON.stringify(payload)], { type: "application/json" });
+          navigator.sendBeacon(BEACON_ENDPOINT, body);
+        }
+      } catch (e) { /* 위와 같음 */ }
+      try {
+        saveLog({ e: name, s: CTX.source, no: no, t: payload.ts });
+      } catch (e) { /* 위와 같음 */ }
+      try {
+        document.dispatchEvent(new CustomEvent("todaymagam:track", { detail: payload }));
+      } catch (e) { /* 위와 같음 */ }
+      return payload;
+    }
+
+    function normalizeNo(raw) {
+      if (!raw) return "";
+      const m = String(raw).match(/\d{1,2}/);
+      if (!m) return "";
+      const n = m[0].padStart(2, "0");
+      return PRODUCTS.some((p) => p.no === n) ? n : "";
+    }
+
+    // ?no=06 · ?no=6 · #no06 · #no=06 을 모두 같은 뜻으로 받는다.
+    function readContext() {
+      let q = null;
+      try { q = new URLSearchParams(location.search); } catch (e) { q = null; }
+      const get = (k) => (q && q.get(k) ? q.get(k).trim() : "");
+      const rawSource = get("utm_source").toLowerCase();
+      const hash = (location.hash || "").replace(/^#/, "");
+      const hashNo = (hash.match(/^no[=\-]?(\d{1,2})$/i) || [])[1] || "";
+      return {
+        source: SOURCE_KEYS.indexOf(rawSource) >= 0 ? rawSource : (rawSource ? "etc" : "direct"),
+        medium: get("utm_medium").slice(0, 24),
+        campaign: get("utm_campaign").slice(0, 40),
+        no: normalizeNo(get("no") || hashNo)
+      };
+    }
+
+    const CTX = readContext();
+    window.__todayMagamTrack = todayMagamTrack;
+
+    const ordered = CTX.no
+      ? PRODUCTS.filter((p) => p.no === CTX.no).concat(PRODUCTS.filter((p) => p.no !== CTX.no))
+      : PRODUCTS;
+
     const list = document.getElementById("product-list");
-    list.innerHTML = PRODUCTS.map((p) => `
-      <a class="item" href="${p.url}" rel="noopener" data-no="${p.no}">
+
+    function shipRow(p) {
+      if (p.shipFree) {
+        return `<div class="ship-row free"><span class="k">배송비</span><span class="v">무료배송</span><span class="n">가격에 포함</span></div>`;
+      }
+      return `<div class="ship-row"><span class="k">배송비</span><span class="v">${p.shipFee}</span><span class="n">${p.shipNote || "결제 시 합산"}</span></div>`;
+    }
+
+    const cards = ordered.map((p, i) => {
+      const isTarget = p.no === CTX.no;
+      return `
+      <a class="item${isTarget ? " is-target" : ""}" href="${p.url}" target="_blank" rel="noopener noreferrer" data-no="${p.no}" data-pos="${i + 1}">
+        ${isTarget ? `<span class="target-badge"><i></i>지금 찾으신 상품 · NO. ${p.no}</span>` : ""}
         <div class="thumb">
-          <img src="${p.image}" alt="${p.title}" />
+          <img src="${p.image}" alt="${p.title}" loading="${i < 2 ? "eager" : "lazy"}" />
           <span class="index-tag">${p.code}</span>
           ${p.flag ? `<span class="flag"><i></i>${p.flag}</span>` : ""}
         </div>
         <div class="info">
           <div class="cat">${p.category}</div>
-          <h1 class="name">${formatTitle(p.title)}</h1>
+          <h2 class="name">${formatTitle(p.title)}</h2>
           <p class="spec">${formatSegments(p.spec)}</p>
           <div class="price-line">
             ${p.discount ? `<span class="rate">${p.discount}</span>` : ""}
             <span class="sale">${p.salePrice}</span>
             ${p.origPrice ? `<span class="orig">${p.origPrice}</span>` : ""}
           </div>
-          <p class="ship${p.ship === "무료배송" ? " free" : ""}">${formatSegments(p.ship)}</p>
+          ${shipRow(p)}
           <div class="cta">
             <span>오늘마감 단독특가 구매하기</span>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -519,50 +744,48 @@
           <p class="benefit">${formatSegments(p.benefit)}</p>
         </div>
       </a>
-    `).join("");
-
-    // 상품 링크 클릭 기록 — 이 기기(localStorage)에만 남는 카운터.
-    // 캐치셀 단축 링크가 쿼리(UTM)를 302 Location에서 버리므로 링크 자체는 원본을 유지한다.
-    const CLICK_KEY = "magam_clicks_v1";
-    function readClicks() {
-      try {
-        const raw = localStorage.getItem(CLICK_KEY);
-        return raw ? JSON.parse(raw) : {};
-      } catch (e) {
-        return {};
-      }
-    }
-    function logClick(no) {
-      try {
-        const data = readClicks();
-        const cur = data[no] || { n: 0, last: "" };
-        cur.n += 1;
-        cur.last = new Date().toISOString();
-        data[no] = cur;
-        localStorage.setItem(CLICK_KEY, JSON.stringify(data));
-      } catch (e) {
-        /* 저장이 막힌 브라우저에서는 이동만 한다 */
-      }
-    }
-    list.addEventListener("click", (e) => {
-      const a = e.target.closest ? e.target.closest("a.item") : null;
-      if (a && a.dataset.no) logClick(a.dataset.no);
+    `;
     });
 
-    // ?clicks=1 로 열면 이 기기에 기록된 클릭 수를 볼 수 있다(검증용).
-    if (/[?&]clicks=1/.test(location.search)) {
-      const data = readClicks();
-      const rows = PRODUCTS.map((p) => {
-        const c = data[p.no];
-        const dt = c && c.last ? new Date(c.last) : null;
-        const when = dt && !isNaN(dt)
-          ? dt.toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false })
-          : "";
-        return `<div>NO. ${p.no} — ${c ? c.n + "회" : "0회"}${when ? ` · 최근 ${when}` : ""}</div>`;
-      }).join("");
+    list.innerHTML = (CTX.no && cards.length > 1)
+      ? cards[0] + '<div class="list-sep">다른 오늘의 특가</div>' + cards.slice(1).join("")
+      : cards.join("");
+
+    if (CTX.no) {
+      const target = PRODUCTS.filter((p) => p.no === CTX.no)[0];
+      if (target) document.title = `NO. ${CTX.no} ${target.title.replace(/^\[[^\]]+\]\s*/, "")} — today.magam`;
+    }
+
+    list.addEventListener("click", (e) => {
+      const a = e.target.closest ? e.target.closest("a.item") : null;
+      if (!a || !a.dataset.no) return;
+      todayMagamTrack("lp_product_click", { no: a.dataset.no, pos: Number(a.dataset.pos) || 0 });
+    });
+
+    initAnalytics();
+    todayMagamTrack("lp_view", { no: CTX.no });
+
+    // ?clicks=1 로 열면 이 기기에 기록된 유입·클릭을 볼 수 있다(검증용).
+    if (/[?&](clicks|stats)=1/.test(location.search)) {
+      const log = readLog();
+      const clicks = {};
+      const views = {};
+      let lastAt = "";
+      log.forEach((ev) => {
+        if (ev.e === "lp_product_click") clicks[ev.no] = (clicks[ev.no] || 0) + 1;
+        if (ev.e === "lp_view") views[ev.s || "direct"] = (views[ev.s || "direct"] || 0) + 1;
+        if (ev.t && ev.t > lastAt) lastAt = ev.t;
+      });
+      const viewRows = Object.keys(views).length
+        ? Object.keys(views).map((s) => `<div>유입 ${s} — 방문 ${views[s]}회</div>`).join("")
+        : "<div>아직 기록이 없습니다.</div>";
+      const clickRows = PRODUCTS.map((p) => `<div>NO. ${p.no} — ${clicks[p.no] || 0}회</div>`).join("");
+      const when = lastAt ? new Date(lastAt).toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }) : "";
       const box = document.createElement("section");
       box.className = "dbg";
-      box.innerHTML = `<h2>Click Log (this device)</h2>${rows}<p class="dbg-note">이 카운터는 이 브라우저에만 저장됩니다. 전체 유입 측정은 캐치셀 마이링크 통계로 확인하세요.</p>`;
+      box.innerHTML = `<h2>Link Log (this device)</h2>${viewRows}${clickRows}`
+        + `<p class="dbg-note">지금 접속: ${CTX.source}${CTX.no ? " · NO. " + CTX.no : ""}${when ? " · 최근 기록 " + when : ""}</p>`
+        + `<p class="dbg-note">이 기록은 이 브라우저에만 남습니다. 전체 유입·클릭은 캐치셀 마이링크 통계로 확인하세요.</p>`;
       document.querySelector(".shell").insertBefore(box, document.querySelector(".footer"));
     }
 
