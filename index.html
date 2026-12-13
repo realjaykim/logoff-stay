@@ -137,6 +137,112 @@
       font-weight: 700;
       color: var(--text);
     }
+    [hidden] { display: none !important; }
+    /* 앱 내 브라우저 안내 — 인스타·스레드·틱톡 같은 앱 안에서 열렸을 때만 보인다 */
+    .hint {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-top: 12px;
+      padding: 11px 12px;
+      background: #fafafa;
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--text);
+      border-radius: 8px;
+    }
+    .hint-k {
+      flex: none;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+    .hint-v {
+      flex: 1;
+      min-width: 0;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--text-sub);
+      letter-spacing: -0.01em;
+    }
+    .hint-v b {
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .hint-x {
+      flex: none;
+      width: 16px;
+      height: 16px;
+      margin: 1px -2px 0 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    /* 카톡 알림방 슬롯 — KAKAO_OPENCHAT_URL 이 채워질 때만 노출된다 */
+    .kakao {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 12px 13px;
+      border: 1px solid var(--text);
+      border-radius: 10px;
+      background: #fff;
+      text-decoration: none;
+      color: inherit;
+    }
+    .kakao-txt {
+      flex: 1;
+      min-width: 0;
+      display: block;
+    }
+    .kakao-k {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+    .kakao-t {
+      display: block;
+      margin-top: 3px;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .kakao-s {
+      display: block;
+      margin-top: 2px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--text-sub);
+      letter-spacing: -0.01em;
+    }
+    .kakao-go {
+      flex: none;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 7px;
+      background: var(--btn);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+    }
+    .kakao:hover .kakao-go, .kakao:active .kakao-go {
+      background: var(--btn-hover);
+    }
     .section-head {
       display: flex;
       align-items: baseline;
@@ -457,6 +563,25 @@
       <div class="timer-chip" id="timer">마감 --:--:--</div>
     </header>
 
+    <!-- 앱 내 브라우저(인스타·스레드·틱톡 등)에서 열렸을 때만 JS가 표시한다 -->
+    <div class="hint" id="inapp-hint" role="note" hidden>
+      <span class="hint-k">결제 팁</span>
+      <p class="hint-v">앱 안에서 결제창이 열리지 않으면 우측 상단 ⋯ → <b>외부 브라우저로 열기</b>를 눌러 주세요.</p>
+      <button type="button" class="hint-x" id="inapp-hint-close" aria-label="안내 닫기">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <!-- KAKAO_OPENCHAT_URL: 오픈채팅 주소를 KAKAO_OPENCHAT_URL 상수에 넣으면 아래 슬롯이 그대로 노출된다 -->
+    <a class="kakao" id="kakao-slot" href="#" target="_blank" rel="noopener noreferrer" hidden>
+      <span class="kakao-txt">
+        <span class="kakao-k">KAKAO OPEN CHAT</span>
+        <span class="kakao-t">매일 10시 특가 알림방</span>
+        <span class="kakao-s">오늘 올라올 특가를 카톡으로 먼저 받아보세요</span>
+      </span>
+      <span class="kakao-go">입장</span>
+    </a>
+
     <div class="trust" role="note">
       <span class="trust-k">결제 안내</span>
       <span class="trust-v"><span class="nw">비회원 주문 가능</span> · <span class="nw">네이버·카카오·토스페이</span> <strong class="nw">10초 결제</strong></span>
@@ -586,6 +711,53 @@
       return title.replace(/ \(([^)]+)\)$/, ' <span class="nw">($1)</span>');
     }
 
+    /* ── 상단 슬롯 ───────────────────────────────────────────────────
+       ① 앱 내 브라우저 안내 — 인스타·스레드·틱톡 같은 앱 안에서 열리면
+          카드·간편결제 창이 막히는 경우가 있어 한 줄만 띄운다.
+          일반 크롬·사파리에서는 아무것도 그리지 않는다.
+       ② 카톡 알림방 — 아래 KAKAO_OPENCHAT_URL 에 오픈채팅 주소를 넣는 순간
+          슬롯이 노출된다. 비워 두면 페이지는 지금과 똑같다.
+       ──────────────────────────────────────────────────────────────── */
+    const KAKAO_OPENCHAT_URL = "";
+
+    function detectInApp(ua) {
+      const s = ua || navigator.userAgent || "";
+      if (/Instagram/i.test(s)) return "instagram";
+      if (/Barcelona/i.test(s)) return "threads";
+      if (/TikTok|BytedanceWebview|musical_ly/i.test(s)) return "tiktok";
+      if (/FBAN|FBAV|FB_IAB/i.test(s)) return "facebook";
+      if (/KAKAOTALK/i.test(s)) return "kakaotalk";
+      if (/NAVER\(inapp|DaumApps|Line\//i.test(s)) return "portal";
+      if (/;\s*wv\)/.test(s)) return "android-webview";
+      const iOS = /iPhone|iPad|iPod/.test(s);
+      if (iOS && !/Safari\/|CriOS|FxiOS|EdgiOS|OPiOS|Whale|DaumApps/i.test(s)) return "ios-webview";
+      return "";
+    }
+
+    function initInAppHint() {
+      const hint = document.getElementById("inapp-hint");
+      if (!hint) return;
+      let off = false;
+      try { off = sessionStorage.getItem("magam_inapp_off") === "1"; } catch (e) { /* 저장이 막혀도 괜찮다 */ }
+      if (off || !detectInApp()) return;
+      hint.hidden = false;
+      todayMagamTrack("lp_inapp_notice", {});
+      const x = document.getElementById("inapp-hint-close");
+      if (x) x.addEventListener("click", () => {
+        hint.hidden = true;
+        try { sessionStorage.setItem("magam_inapp_off", "1"); } catch (e) { /* 위와 같음 */ }
+        todayMagamTrack("lp_inapp_notice_close", {});
+      });
+    }
+
+    function initKakaoSlot() {
+      const slot = document.getElementById("kakao-slot");
+      if (!slot || !KAKAO_OPENCHAT_URL) return;
+      slot.href = KAKAO_OPENCHAT_URL;
+      slot.hidden = false;
+      slot.addEventListener("click", () => todayMagamTrack("lp_kakao_join", {}));
+    }
+
     /* ── 유입 · 클릭 추적 ─────────────────────────────────────────────
        · GA4 측정 ID(예: G-XXXXXXX)를 아래 한 줄에 넣으면 구글 애널리틱스로
          바로 전송된다. 비워 두면 외부 요청을 전혀 보내지 않는다.
@@ -700,6 +872,7 @@
 
     const CTX = readContext();
     window.__todayMagamTrack = todayMagamTrack;
+    window.__todayMagamDetectInApp = detectInApp;
 
     const ordered = CTX.no
       ? PRODUCTS.filter((p) => p.no === CTX.no).concat(PRODUCTS.filter((p) => p.no !== CTX.no))
@@ -763,6 +936,8 @@
     });
 
     initAnalytics();
+    initInAppHint();
+    initKakaoSlot();
     todayMagamTrack("lp_view", { no: CTX.no });
 
     // ?clicks=1 로 열면 이 기기에 기록된 유입·클릭을 볼 수 있다(검증용).
