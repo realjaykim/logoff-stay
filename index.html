@@ -576,10 +576,10 @@
     <a class="kakao" id="kakao-slot" href="#" target="_blank" rel="noopener noreferrer" hidden>
       <span class="kakao-txt">
         <span class="kakao-k">KAKAO OPEN CHAT</span>
-        <span class="kakao-t">매일 10시 특가 알림방</span>
+        <span class="kakao-t">💬 매일 10시 특가 알림받기</span>
         <span class="kakao-s">오늘 올라올 특가를 카톡으로 먼저 받아보세요</span>
       </span>
-      <span class="kakao-go">입장</span>
+      <span class="kakao-go">오픈카톡 입장</span>
     </a>
 
     <div class="trust" role="note">
@@ -747,10 +747,10 @@
        ① 앱 내 브라우저 안내 — 인스타·스레드·틱톡 같은 앱 안에서 열리면
           카드·간편결제 창이 막히는 경우가 있어 한 줄만 띄운다.
           일반 크롬·사파리에서는 아무것도 그리지 않는다.
-       ② 카톡 알림방 — 아래 KAKAO_OPENCHAT_URL 에 오픈채팅 주소를 넣는 순간
-          슬롯이 노출된다. 비워 두면 페이지는 지금과 똑같다.
+       ② 카톡 알림방 — KAKAO_OPENCHAT_URL(오늘마감 오픈채팅방)이 채워져 있으면
+          헤더 아래에 노출된다. 비우면 배너 없이 지금과 똑같이 동작한다.
        ──────────────────────────────────────────────────────────────── */
-    const KAKAO_OPENCHAT_URL = "";
+    const KAKAO_OPENCHAT_URL = "https://open.kakao.com/o/paQNvC1i";
 
     function detectInApp(ua) {
       const s = ua || navigator.userAgent || "";
