@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>today.magam — 오늘마감 단독특가</title>
-  <meta name="description" content="매일 자정 마감되는 단독특가. 비회원 주문 가능, 네이버페이·카카오페이·토스페이 간편결제." />
+  <title>today.magam — 오늘마감 · 생활 꿀템 모음</title>
+  <meta name="description" content="써보고 괜찮은 생활 꿀템·살림 팁만 짧게 모았어요. 오늘마감이 소개한 아이템을 한곳에서 모아볼 수 있어요." />
   <link rel="canonical" href="https://realjaykim.github.io/today-magam/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="today.magam" />
-  <meta property="og:title" content="오늘마감 — 오늘 자정 마감되는 단독특가" />
-  <meta property="og:description" content="매일 자정 마감되는 단독특가. 비회원 주문 가능, 네이버페이·카카오페이·토스페이 10초 결제." />
+  <meta property="og:title" content="오늘마감 · 생활 꿀템 모음" />
+  <meta property="og:description" content="써보고 괜찮은 생활 꿀템·살림 팁만 짧게 모았어요." />
   <meta property="og:url" content="https://realjaykim.github.io/today-magam/" />
   <meta property="og:image" content="https://realjaykim.github.io/today-magam/profile_icon.png" />
   <meta name="twitter:card" content="summary" />
@@ -93,49 +93,61 @@
       letter-spacing: -0.01em;
       white-space: nowrap;
     }
-    .timer-chip {
+    .top-chip {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      background: #fff2f1;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      background: var(--surface);
+      border: 1px solid var(--line);
       padding: 5px 10px;
       border-radius: 6px;
-      font-variant-numeric: tabular-nums;
       letter-spacing: -0.01em;
       white-space: nowrap;
       flex: none;
     }
-    .trust {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .intro {
+      padding: 22px 0 0;
+    }
+    .intro-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .intro-sub {
+      margin-top: 6px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-sub);
+      letter-spacing: -0.01em;
+    }
+    .notice {
       margin-top: 14px;
-      padding: 10px 12px;
+      padding: 12px 13px;
       background: #fafafa;
       border: 1px solid var(--line);
       border-radius: 8px;
     }
-    .trust-k {
-      flex: none;
+    .notice-k {
+      display: block;
       font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 0.04em;
       color: var(--text);
-      padding-right: 10px;
-      border-right: 1px solid #e2e2e6;
+      margin-bottom: 5px;
     }
-    .trust-v {
+    .notice-p {
       font-size: 11.5px;
+      line-height: 1.55;
       color: var(--text-sub);
       letter-spacing: -0.01em;
-      line-height: 1.35;
     }
-    .trust-v strong {
-      font-weight: 700;
-      color: var(--text);
+    .notice-p + .notice-p {
+      margin-top: 4px;
     }
     [hidden] { display: none !important; }
     /* 앱 내 브라우저 안내 — 인스타·스레드·틱톡 같은 앱 안에서 열렸을 때만 보인다 */
@@ -557,11 +569,16 @@
         <img class="avatar" src="profile_icon.png" alt="today.magam" />
         <div class="brand-meta">
           <span class="brand-name">today.magam</span>
-          <span class="brand-sub">매일 자정 마감 · 단독 특가</span>
+          <span class="brand-sub">생활 꿀템 · 살림 팁</span>
         </div>
       </a>
-      <div class="timer-chip" id="timer">마감 --:--:--</div>
+      <div class="top-chip">생활 꿀템 모음</div>
     </header>
+
+    <section class="intro">
+      <h1 class="intro-title">오늘마감 · 생활 꿀템 모음</h1>
+      <p class="intro-sub">써보고 괜찮은 생활 꿀템·살림 팁만 짧게 모았어요.</p>
+    </section>
 
     <!-- 앱 내 브라우저(인스타·스레드·틱톡 등)에서 열렸을 때만 JS가 표시한다 -->
     <div class="hint" id="inapp-hint" role="note" hidden>
@@ -576,15 +593,16 @@
     <a class="kakao" id="kakao-slot" href="https://open.kakao.com/o/paQNvC1i" target="_blank" rel="noopener noreferrer" hidden>
       <span class="kakao-txt">
         <span class="kakao-k">KAKAO OPEN CHAT</span>
-        <span class="kakao-t">💬 매일 10시 특가 알림받기</span>
-        <span class="kakao-s">오늘 올라올 특가를 카톡으로 먼저 받아보세요</span>
+        <span class="kakao-t">💬 오늘의 생활 꿀템 알림받기</span>
+        <span class="kakao-s">오늘 소개할 생활 꿀템을 카톡으로 먼저 받아보세요</span>
       </span>
       <span class="kakao-go">오픈카톡 입장</span>
     </a>
 
-    <div class="trust" role="note">
-      <span class="trust-k">결제 안내</span>
-      <span class="trust-v"><span class="nw">비회원 주문 가능</span> · <span class="nw">네이버·카카오·토스페이</span> <strong class="nw">10초 결제</strong></span>
+    <div class="notice" role="note">
+      <span class="notice-k">안내</span>
+      <p class="notice-p">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <p class="notice-p">기존 게시물에 소개한 단독특가 상품은 캐치셀 제휴 링크로 연결되며, 구매 시 일정 수수료를 받을 수 있습니다.</p>
     </div>
 
     <div class="section-head">
@@ -594,10 +612,10 @@
 
     <main class="list" id="product-list"></main>
 
-    <p class="disclosure">이 페이지의 상품 링크는 제휴(어필리에이트) 링크로, 구매 시 일정 수수료를 받을 수 있습니다. 판매·배송·교환은 판매처 기준입니다.</p>
+    <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 기존 게시물에 소개된 단독특가 상품은 캐치셀 제휴(어필리에이트) 링크로 연결되며, 구매 시 일정 수수료를 받을 수 있습니다. 판매·배송·교환은 판매처 기준입니다.</p>
 
     <footer class="footer">
-      <span>TODAY.MAGAM SELECT</span>
+      <span>TODAY.MAGAM · 생활 꿀템</span>
       <a href="https://www.instagram.com/today.magam/" target="_blank" rel="noopener noreferrer">@today.magam</a>
     </footer>
   </div>
@@ -1003,7 +1021,7 @@
           </div>
           ${shipRow(p)}
           <div class="cta">
-            <span>오늘마감 단독특가 구매하기</span>
+            <span>상품 자세히 보기</span>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -1016,7 +1034,7 @@
     });
 
     list.innerHTML = (CTX.no && cards.length > 1)
-      ? cards[0] + '<div class="list-sep">다른 오늘의 특가</div>' + cards.slice(1).join("")
+      ? cards[0] + '<div class="list-sep">다른 생활 꿀템</div>' + cards.slice(1).join("")
       : cards.join("");
 
     if (CTX.no) {
@@ -1055,7 +1073,7 @@
       box.className = "dbg";
       box.innerHTML = `<h2>Link Log (this device)</h2>${viewRows}${clickRows}`
         + `<p class="dbg-note">지금 접속: ${CTX.source}${CTX.no ? " · NO. " + CTX.no : ""}${when ? " · 최근 기록 " + when : ""}</p>`
-        + `<p class="dbg-note">이 기록은 이 브라우저에만 남습니다. 전체 유입·클릭은 캐치셀 마이링크 통계로 확인하세요.</p>`;
+        + `<p class="dbg-note">이 기록은 이 브라우저에만 남습니다. 전체 유입·클릭은 쿠팡 파트너스·캐치셀 통계로 확인하세요.</p>`;
       document.querySelector(".shell").insertBefore(box, document.querySelector(".footer"));
     }
 
@@ -1063,19 +1081,6 @@
     const mm = String(d.getMonth() + 1).padStart(2, "0");
     const dd = String(d.getDate()).padStart(2, "0");
     document.getElementById("today-date").textContent = `${d.getFullYear()}.${mm}.${dd}`;
-
-    function updateTimer() {
-      const now = new Date();
-      const end = new Date(now);
-      end.setHours(23, 59, 59, 999);
-      const diff = Math.max(0, Math.floor((end - now) / 1000));
-      const h = String(Math.floor(diff / 3600)).padStart(2, "0");
-      const m = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
-      const s = String(diff % 60).padStart(2, "0");
-      document.getElementById("timer").textContent = `마감 ${h}:${m}:${s}`;
-    }
-    updateTimer();
-    setInterval(updateTimer, 1000);
   </script>
 </body>
 </html>
