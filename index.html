@@ -518,6 +518,11 @@
       height: 1px;
       background: var(--line);
     }
+    .section-head-sub {
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
     .disclosure {
       margin-top: 28px;
       font-size: 11px;
@@ -605,9 +610,17 @@
       <p class="notice-p">기존 게시물에 소개한 단독특가 상품은 캐치셀 제휴 링크로 연결되며, 구매 시 일정 수수료를 받을 수 있습니다.</p>
     </div>
 
-    <div class="section-head">
-      <span class="section-label">Today's Pick</span>
+    <!-- 생활 꿀템 Top 3 — 쿠팡 파트너스 카드. ?no=NN 으로 들어오면 숨기고 해당 NO. 상품을 최상단에 둔다 -->
+    <div class="section-head" id="coupang-head">
+      <span class="section-label">생활 꿀템</span>
       <span class="section-date" id="today-date"></span>
+    </div>
+
+    <main class="list" id="coupang-list" aria-label="생활 꿀템 Top 3"></main>
+
+    <div class="section-head section-head-sub" id="pick-head">
+      <span class="section-label">지난 픽</span>
+      <span class="section-date">NO. 01 – 12</span>
     </div>
 
     <main class="list" id="product-list"></main>
@@ -621,6 +634,55 @@
   </div>
 
   <script>
+    // 생활 꿀템 Top 3 — 쿠팡 파트너스 (2026-12-20). 정확한 금액은 여기(페이지)에만 표시.
+    const COUPANG_ITEMS = [
+      {
+        id: "cp1",
+        rank: "1위",
+        category: "BATH & LIVING",
+        image: "item1.png",
+        title: "퓨어썸 필터 샤워기 (혼합색상)",
+        spec: "1세대 필터 샤워기 · 세정 필터 내장 · 206개 미세홀 살수판 · 정수기용 필터로 녹물·불순물 거름 · 설치 30초",
+        discount: "65%",
+        salePrice: "13,900원",
+        origPrice: "40,000원",
+        flag: "리뷰 25,704",
+        ship: "무료배송 · 빠른배송",
+        benefit: "쿠폰가 기준 · 일반판매가 19,900원 · 별점 4.7점 · 한 달간 2,000명 이상 구매",
+        url: "https://link.coupang.com/a/jCe5OedvQy"
+      },
+      {
+        id: "cp2",
+        rank: "2위",
+        category: "HOME & LIVING",
+        image: "item3.png",
+        title: "홈플래닛 초음파 가습기 4L (RD210/화이트)",
+        spec: "4L 대용량 · 16시간 연속가습 · 상부급수 · 분무량 조절 · 자동 정지 · 무드등 · 타이머",
+        discount: "64%",
+        salePrice: "17,690원",
+        origPrice: "49,500원",
+        flag: "리뷰 52,258",
+        ship: "무료배송 · 빠른배송",
+        benefit: "쿠폰가 기준 · 일반판매가 23,690원 · 별점 4.6점 · 한 달간 1만 명 이상 구매",
+        url: "https://link.coupang.com/a/jCfjLpxVGS"
+      },
+      {
+        id: "cp3",
+        rank: "3위",
+        category: "KITCHEN & LIVING",
+        image: "item2.png",
+        title: "홈플래닛 전동 멀티 다지기 2L (MC421A-CB)",
+        spec: "500W 모터 · 2L 유리 용기 · 2단계 속도 조절 · 마늘·양파 3초 컷",
+        discount: "76%",
+        salePrice: "13,890원",
+        origPrice: "59,000원",
+        flag: "리뷰 10,946",
+        ship: "무료배송 · 빠른배송",
+        benefit: "쿠폰가 기준 · 일반판매가 19,890원 · 별점 4.5점 · 한 달간 1,000명 이상 구매",
+        url: "https://link.coupang.com/a/jCePIVqNyK"
+      }
+    ];
+
     const PRODUCTS = [
       {
         code: "NO. 12 · TODAY",
@@ -992,6 +1054,50 @@
       : PRODUCTS;
 
     const list = document.getElementById("product-list");
+    const coupangList = document.getElementById("coupang-list");
+    const coupangHead = document.getElementById("coupang-head");
+    const pickHead = document.getElementById("pick-head");
+
+    // 생활 꿀템 카드 — 기존 카드(.item)와 같은 모양에 순위·리뷰 배지, 결제 안내 줄은 뺀다.
+    const coupangCards = COUPANG_ITEMS.map((p, i) => `
+      <a class="item" href="${p.url}" target="_blank" rel="noopener noreferrer sponsored" data-no="${p.id}" data-pos="${i + 1}">
+        <div class="thumb">
+          <img src="${p.image}" alt="${p.title}" loading="eager" />
+          <span class="index-tag">${p.rank}</span>
+          ${p.flag ? `<span class="flag"><i></i>${p.flag}</span>` : ""}
+        </div>
+        <div class="info">
+          <div class="cat">${p.category}</div>
+          <h2 class="name">${formatTitle(p.title)}</h2>
+          <p class="spec">${formatSegments(p.spec)}</p>
+          <div class="price-line">
+            <span class="rate">${p.discount}</span>
+            <span class="sale">${p.salePrice}</span>
+            <span class="orig">${p.origPrice}</span>
+          </div>
+          <div class="ship-row free"><span class="k">배송비</span><span class="v">${p.ship}</span><span class="n">쿠폰가 기준</span></div>
+          <div class="cta">
+            <span>상품 자세히 보기</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="benefit">${formatSegments(p.benefit)}</p>
+        </div>
+      </a>
+    `).join("");
+    coupangList.innerHTML = coupangCards;
+    if (CTX.no) {
+      // 오래된 캐치셀 링크(?no=NN)는 그 상품이 최상단이어야 하므로 생활 꿀템 섹션을 접는다.
+      coupangHead.hidden = true;
+      coupangList.hidden = true;
+      pickHead.hidden = true;
+    }
+    coupangList.addEventListener("click", (e) => {
+      const a = e.target.closest ? e.target.closest("a.item") : null;
+      if (!a || !a.dataset.no) return;
+      todayMagamTrack("lp_product_click", { no: a.dataset.no, pos: Number(a.dataset.pos) || 0 });
+    });
 
     function shipRow(p) {
       if (p.shipFree) {
@@ -1067,7 +1173,8 @@
       const viewRows = Object.keys(views).length
         ? Object.keys(views).map((s) => `<div>유입 ${s} — 방문 ${views[s]}회</div>`).join("")
         : "<div>아직 기록이 없습니다.</div>";
-      const clickRows = PRODUCTS.map((p) => `<div>NO. ${p.no} — ${clicks[p.no] || 0}회</div>`).join("");
+      const clickRows = COUPANG_ITEMS.map((p) => `<div>꿀템 ${p.rank} ${p.title.split(" (")[0]} — ${clicks[p.id] || 0}회</div>`).join("")
+        + PRODUCTS.map((p) => `<div>NO. ${p.no} — ${clicks[p.no] || 0}회</div>`).join("");
       const when = lastAt ? new Date(lastAt).toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }) : "";
       const box = document.createElement("section");
       box.className = "dbg";
