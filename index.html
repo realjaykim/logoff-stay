@@ -594,7 +594,8 @@
       </button>
     </div>
 
-    <!-- KAKAO_OPENCHAT_URL: 오픈채팅 주소를 KAKAO_OPENCHAT_URL 상수에 넣으면 아래 슬롯이 그대로 노출된다 -->
+    <!-- [2026-12-20 임시 숨김] 오픈카톡 배너 — 릴스·DMpop에 집중하는 기간이라 내림.
+         재오픈 시 아래 주석을 풀고 스크립트의 KAKAO_OPENCHAT_URL 도 되살릴 것.
     <a class="kakao" id="kakao-slot" href="https://open.kakao.com/o/paQNvC1i" target="_blank" rel="noopener noreferrer" hidden>
       <span class="kakao-txt">
         <span class="kakao-k">KAKAO OPEN CHAT</span>
@@ -603,6 +604,7 @@
       </span>
       <span class="kakao-go">오픈카톡 입장</span>
     </a>
+    -->
 
     <div class="notice" role="note">
       <span class="notice-k">안내</span>
@@ -893,7 +895,8 @@
        ② 카톡 알림방 — KAKAO_OPENCHAT_URL(오늘마감 오픈채팅방)이 채워져 있으면
           헤더 아래에 노출된다. 비우면 배너 없이 지금과 똑같이 동작한다.
        ──────────────────────────────────────────────────────────────── */
-    const KAKAO_OPENCHAT_URL = "https://open.kakao.com/o/paQNvC1i";
+    // [2026-12-20 임시 숨김] 오픈카톡 배너 — 재오픈 시 "https://open.kakao.com/o/paQNvC1i" 로 되돌리고 HTML 주석도 해제할 것
+    const KAKAO_OPENCHAT_URL = "";
 
     function detectInApp(ua) {
       const s = ua || navigator.userAgent || "";
