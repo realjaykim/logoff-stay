@@ -622,7 +622,7 @@
 
     <div class="section-head section-head-sub" id="pick-head">
       <span class="section-label">지난 픽</span>
-      <span class="section-date">NO. 01 – 12</span>
+      <span class="section-date">NO. 01 – 13</span>
     </div>
 
     <main class="list" id="product-list"></main>
@@ -687,7 +687,24 @@
 
     const PRODUCTS = [
       {
-        code: "NO. 12 · TODAY",
+        code: "NO. 13 · TODAY",
+        no: "13",
+        category: "KITCHEN & LIVING",
+        image: "no13.jpg",
+        title: "해브유 가정용 무선 진공 포장기 (자동 진공 밀봉기 · 빅 사이즈)",
+        spec: "65KPa 흡입력 · 30cm 빅 사이즈 밀봉 폭 · 건식·습식 겸용 · 원터치 자동 밀봉 · 자석 부착 · 1500mAh",
+        discount: "53%",
+        salePrice: "19,700원",
+        origPrice: "42,000원",
+        shipFee: "로켓배송",
+        shipNote: "19,800원 이상 무료",
+        pay: "",
+        benefit: "와우 가입 쿠폰 적용 시 15,700원 · 별점 4.5 (리뷰 667개) · 한 달간 400명 이상 구매 · 쿠팡 파트너스",
+        flag: "리뷰 667",
+        url: "https://link.coupang.com/a/jEsnzFb4mW"
+      },
+      {
+        code: "NO. 12",
         no: "12",
         category: "HOME & LIVING",
         image: "no12.jpg",
@@ -1135,7 +1152,7 @@
               <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <p class="pay">${payLine}</p>
+          ${p.pay === "" ? "" : `<p class="pay">${p.pay || payLine}</p>`}
           <p class="benefit">${formatSegments(p.benefit)}</p>
         </div>
       </a>
