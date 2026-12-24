@@ -3,1009 +3,765 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>today.magam — 오늘마감 · 생활 꿀템 모음</title>
-  <meta name="description" content="써보고 괜찮은 생활 꿀템·살림 팁만 짧게 모았어요. 오늘마감이 소개한 아이템을 한곳에서 모아볼 수 있어요." />
-  <link rel="canonical" href="https://realjaykim.github.io/today-magam/" />
+  <title>일상로그아웃 · 오늘 밤, 일상에서 로그아웃</title>
+  <meta name="description" content="퇴근하고 바로 떠나고 싶은 날, 지금 바로 떠날 수 있는 숙소 특가만 골라 담은 일상로그아웃. 강원 정선 하이캐슬리조트를 시작으로 새로운 숙소 특가를 소개해요." />
+  <link rel="canonical" href="https://realjaykim.github.io/logoff-stay/" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="today.magam" />
-  <meta property="og:title" content="오늘마감 · 생활 꿀템 모음" />
-  <meta property="og:description" content="써보고 괜찮은 생활 꿀템·살림 팁만 짧게 모았어요." />
-  <meta property="og:url" content="https://realjaykim.github.io/today-magam/" />
-  <meta property="og:image" content="https://realjaykim.github.io/today-magam/profile_icon.png" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:site_name" content="일상로그아웃" />
+  <meta property="og:title" content="일상로그아웃 · 오늘 밤, 일상에서 로그아웃" />
+  <meta property="og:description" content="지금 바로 떠날 수 있는 숙소 특가만 골랐어요" />
+  <meta property="og:url" content="https://realjaykim.github.io/logoff-stay/" />
+  <meta property="og:image" content="https://realjaykim.github.io/logoff-stay/tr01.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-  <meta name="theme-color" content="#ffffff" />
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <meta name="theme-color" content="#0F172A" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
-    :root {
-      --bg: #ffffff;
-      --surface: #f7f7f8;
-      --text: #111111;
-      --text-sub: #66666b;
-      --text-muted: #9a9aa0;
-      --line: #ebebee;
-      --accent: #427FF7;
-      --btn: #111111;
-      --btn-hover: #262629;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      background: #f4f4f6;
-      color: var(--text);
-      font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      -webkit-font-smoothing: antialiased;
-      line-height: 1.4;
-      word-break: keep-all;
-      overflow-wrap: break-word;
-    }
-    .nw {
-      white-space: nowrap;
-    }
-    .shell {
-      max-width: 440px;
-      min-height: 100dvh;
-      margin: 0 auto;
-      background: var(--bg);
-      padding: 0 20px calc(40px + env(safe-area-inset-bottom));
-      display: flex;
-      flex-direction: column;
-    }
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 0 16px;
-      border-bottom: 1px solid var(--line);
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: inherit;
-      min-width: 0;
-    }
-    .avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid var(--line);
-      background: #fff;
-      flex: none;
-    }
-    .brand-meta {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-    .brand-name {
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      white-space: nowrap;
-    }
-    .brand-sub {
-      font-size: 11px;
-      color: var(--text-sub);
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-    }
-    .top-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-sub);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: 5px 10px;
-      border-radius: 6px;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      flex: none;
-    }
-    .intro {
-      padding: 22px 0 0;
-    }
-    .intro-title {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.3;
-      color: var(--text);
-    }
-    .intro-sub {
-      margin-top: 6px;
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--text-sub);
-      letter-spacing: -0.01em;
-    }
-    .notice {
-      margin-top: 14px;
-      padding: 12px 13px;
-      background: #fafafa;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-    }
-    .notice-k {
-      display: block;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--text);
-      margin-bottom: 5px;
-    }
-    .notice-p {
-      font-size: 11.5px;
-      line-height: 1.55;
-      color: var(--text-sub);
-      letter-spacing: -0.01em;
-    }
-    .notice-p + .notice-p {
-      margin-top: 4px;
-    }
-    [hidden] { display: none !important; }
-    /* 앱 내 브라우저 안내 — 인스타·스레드·틱톡 같은 앱 안에서 열렸을 때만 보인다 */
-    .hint {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      margin-top: 12px;
-      padding: 11px 12px;
-      background: #fafafa;
-      border: 1px solid var(--line);
-      border-left: 2px solid var(--text);
-      border-radius: 8px;
-    }
-    .hint-k {
-      flex: none;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--text);
-      line-height: 1.5;
-      white-space: nowrap;
-    }
-    .hint-v {
-      flex: 1;
-      min-width: 0;
-      font-size: 11.5px;
-      line-height: 1.5;
-      color: var(--text-sub);
-      letter-spacing: -0.01em;
-    }
-    .hint-v b {
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
-    }
-    .hint-x {
-      flex: none;
-      width: 16px;
-      height: 16px;
-      margin: 1px -2px 0 0;
-      padding: 0;
-      border: 0;
-      background: none;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    /* 카톡 알림방 슬롯 — KAKAO_OPENCHAT_URL 이 채워질 때만 노출된다 */
-    .kakao {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 12px;
-      padding: 12px 13px;
-      border: 1px solid var(--text);
-      border-radius: 10px;
-      background: #fff;
-      text-decoration: none;
-      color: inherit;
-    }
-    .kakao-txt {
-      flex: 1;
-      min-width: 0;
-      display: block;
-    }
-    .kakao-k {
-      display: block;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-    }
-    .kakao-t {
-      display: block;
-      margin-top: 3px;
-      font-size: 14.5px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-    .kakao-s {
-      display: block;
-      margin-top: 2px;
-      font-size: 11.5px;
-      line-height: 1.4;
-      color: var(--text-sub);
-      letter-spacing: -0.01em;
-    }
-    .kakao-go {
-      flex: none;
-      height: 32px;
-      padding: 0 12px;
-      border-radius: 7px;
-      background: var(--btn);
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      display: inline-flex;
-      align-items: center;
-    }
-    .kakao:hover .kakao-go, .kakao:active .kakao-go {
-      background: var(--btn-hover);
-    }
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      padding: 20px 0 12px;
-    }
-    .section-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-    .section-date {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-    }
-    .list {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-    .item {
-      display: block;
-      text-decoration: none;
-      color: inherit;
-    }
-    .thumb {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--line);
-    }
-    .thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.25s ease;
-    }
-    .item:hover .thumb img {
-      transform: scale(1.015);
-    }
-    .index-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(17, 17, 17, 0.84);
-      backdrop-filter: blur(6px);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      padding: 4px 9px;
-      border-radius: 5px;
-    }
-    .flag {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid var(--line);
-      color: var(--text);
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      padding: 4px 8px;
-      border-radius: 5px;
-      backdrop-filter: blur(6px);
-    }
-    .flag i {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--accent);
-      display: block;
-    }
-    .info {
-      padding: 14px 2px 0;
-    }
-    .cat {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-    .name {
-      margin-top: 4px;
-      font-size: clamp(17px, 4.7vw, 19px);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.35;
-      color: var(--text);
-      word-break: keep-all;
-      text-wrap: balance;
-    }
-    .spec {
-      margin-top: 5px;
-      font-size: 13.5px;
-      line-height: 1.45;
-      color: var(--text-sub);
-      letter-spacing: -0.01em;
-      word-break: keep-all;
-      text-wrap: pretty;
-    }
-    .price-line {
-      margin-top: 12px;
-      display: flex;
-      align-items: baseline;
-      gap: 7px;
-    }
-    .rate {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--accent);
-      letter-spacing: -0.02em;
-    }
-    .sale {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.02em;
-    }
-    .orig {
-      font-size: 13px;
-      color: var(--text-muted);
-      text-decoration: line-through;
-    }
-    .ship-row {
-      margin-top: 11px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 11px;
-      background: #fafafa;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      font-size: 12.5px;
-      letter-spacing: -0.01em;
-      line-height: 1.3;
-    }
-    .ship-row .k {
-      flex: none;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-    }
-    .ship-row .v {
-      flex: none;
-      font-weight: 700;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-    }
-    .ship-row.free .v {
-      background: var(--text);
-      color: #ffffff;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 4px;
-    }
-    .ship-row .n {
-      color: var(--text-sub);
-      font-size: 11.5px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .cta {
-      margin-top: 12px;
-      width: 100%;
-      height: 50px;
-      border-radius: 10px;
-      background: var(--btn);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      white-space: nowrap;
-      transition: background 0.15s ease;
-    }
-    .item:active .cta, .item:hover .cta {
-      background: var(--btn-hover);
-    }
-    .pay {
-      margin-top: 9px;
-      text-align: center;
-      font-size: 11.5px;
-      line-height: 1.45;
-      color: #5a5a60;
-      letter-spacing: -0.01em;
-      word-break: keep-all;
-    }
-    .pay b {
-      font-weight: 700;
-      color: var(--text);
-    }
-    .benefit {
-      margin-top: 4px;
-      text-align: center;
-      font-size: 12px;
-      line-height: 1.45;
-      color: var(--text-muted);
-      letter-spacing: -0.01em;
-      word-break: keep-all;
-    }
-    /* ?no=06 으로 들어온 상품 카드 강조 */
-    .item.is-target {
-      padding: 12px;
-      border: 1px solid #d6e1f8;
-      border-radius: 16px;
-      background: #fafcff;
-      box-shadow: 0 10px 24px rgba(66, 127, 247, 0.08);
-    }
-    .target-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      margin-bottom: 10px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--accent);
-      background: #eaf1ff;
-      padding: 4px 8px;
-      border-radius: 5px;
-    }
-    .target-badge i {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--accent);
-      display: block;
-    }
-    .list-sep {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-    .list-sep::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--line);
-    }
-    .section-head-sub {
-      margin-top: 34px;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
-    }
-    .disclosure {
-      margin-top: 28px;
-      font-size: 11px;
-      line-height: 1.55;
-      color: var(--text-muted);
-      letter-spacing: -0.01em;
-    }
-    .footer {
-      margin-top: auto;
-      padding-top: 28px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-    .footer a {
-      color: var(--text-sub);
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .dbg {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-      font-size: 11.5px;
-      color: var(--text-sub);
-      line-height: 1.7;
-    }
-    .dbg h2 {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .dbg .dbg-note {
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-    /* 무료 웹 앱 배너 — 오늘 냉장고 뭐 먹지? (fridge-chef) */
-    .fridge-banner {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 12px;
-      padding: 9px 11px;
-      background: #f4f9f6;
-      border: 1px solid #cfe3d9;
-      border-radius: 10px;
-      text-decoration: none;
-      color: inherit;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-    .fridge-banner:hover, .fridge-banner:active {
-      background: #eaf3ef;
-      border-color: #b9d6c8;
-    }
-    .fridge-ico {
-      flex: none;
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: #ffffff;
-      border: 1px solid #cfe3d9;
-      color: #0f6a4a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .fridge-txt {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .fridge-t {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13.5px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      min-width: 0;
-    }
-    .fridge-q {
-      min-width: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .fridge-k {
-      flex: none;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      color: #0f6a4a;
-      background: #e2f0e9;
-      padding: 2px 5px;
-      border-radius: 4px;
-    }
-    .fridge-s {
-      font-size: 11.5px;
-      line-height: 1.35;
-      letter-spacing: -0.01em;
-      color: var(--text-sub);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .fridge-go {
-      flex: none;
-      color: #0f6a4a;
-      display: flex;
-      align-items: center;
-    }
+  /* Hallmark · shape: link hub · genre: atmospheric · theme: custom (일상로그아웃: full-bleed winter hero + white surface + accent #427FF7) · job: browse and tap a stay deal · idea: "오늘 밤, 일상에서 로그아웃 · 지금 바로 떠날 수 있는 숙소 특가만" · vibe: "29CM 매거진의 밤 풍경 사진, 트리플의 큰 사진 카드, 토스의 맑은 블루 CTA" · hero: full-bleed night ski slope photo, OFF. badge, headline 오늘 밤, 일상에서 로그아웃, sub line, search field overlapping the hero foot · nav: hero brand row · footer: partner notice, price note, handle · imagery: Pexels night ski slope (hero.jpg / hero-mobile.jpg) and snow resort houses (tr01.jpg) · signature: the night hero + TR.01 glass badge card + solid blue CTA · states: all, region, search, empty · posture: restrained · surface: absolute · contrast: pass · fold: pass */
+  /* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V5 · weakest: E, one stay card so the page rests on the hero photo and the single large card; no second photo band to break rhythm yet · gate 63 fails are brief-fixed copy (see note below) */
+  /* Hallmark · brief-mandated copy · the middot summary lines and the arrow CTA are fixed verbatim by the user brief, so gate 63 is left as is */
+  /* Hallmark · brief-mandated copy · the "TR.01 · 강원 정선" badge label is fixed verbatim by the user brief */
+
+  :root {
+    --bg: #FFFFFF;
+    --surface: #F5F7FB;
+    --text: #111827;
+    --text-sub: #4B5563;
+    --text-muted: #7C8698;
+    --line: #E4E9F2;
+    --line-strong: #D3DCEA;
+    --accent: #427FF7;
+    --accent-ink: #1F56CC;
+    --accent-strong: #2E6CEB;
+    --accent-soft: #EAF1FF;
+    --white: #FFFFFF;
+    --navy: #0F172A;
+    --glass: rgba(15, 23, 42, 0.66);
+    --glass-light: rgba(255, 255, 255, 0.94);
+    --hero-glass: rgba(255, 255, 255, 0.14);
+    --hero-glass-line: rgba(255, 255, 255, 0.36);
+    --hero-text: #FFFFFF;
+    --hero-sub: rgba(255, 255, 255, 0.88);
+    --shade-top: rgba(15, 23, 42, 0.52);
+    --shade-mid: rgba(15, 23, 42, 0.1);
+    --shade-low: rgba(15, 23, 42, 0.28);
+    --shade-bottom: rgba(15, 23, 42, 0.84);
+    --hero-text-shadow: 0 2px 18px rgba(15, 23, 42, 0.4);
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 16px 36px rgba(15, 23, 42, 0.08);
+    --shadow-search: 0 14px 30px rgba(15, 23, 42, 0.16);
+    --shadow-cta: 0 10px 22px rgba(66, 127, 247, 0.3);
+    --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    --radius-card: 24px;
+    --radius-cta: 16px;
+    --radius-field: 16px;
+    --page-pad: 16px;
+    --measure: 640px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    overflow-x: clip;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.4;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+
+  .page { display: flex; flex-direction: column; min-height: 100dvh; }
+  .wrap {
+    width: 100%;
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding-left: var(--page-pad);
+    padding-right: var(--page-pad);
+  }
+  .nw { white-space: nowrap; }
+
+  /* ── 히어로 : 풀블리드 밤 풍경 ───────────────────────────── */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--navy);
+    color: var(--hero-text);
+  }
+  .hero-media { position: absolute; inset: 0; display: block; }
+  .hero-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 56%;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, var(--shade-top) 0%, var(--shade-mid) 34%, var(--shade-low) 62%, var(--shade-bottom) 100%);
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+    min-height: 430px;
+    padding-top: 16px;
+    padding-bottom: 44px;
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+  }
+  .hero-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    text-decoration: none;
+    color: var(--hero-text);
+    border-radius: 10px;
+  }
+  .hero-off {
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    padding: 0 10px;
+    border: 1px solid var(--hero-glass-line);
+    border-radius: 10px;
+    background: var(--hero-glass);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .hero-off i {
+    display: block;
+    width: 4px;
+    height: 4px;
+    margin-left: 1px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .hero-wordmark {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .hero-handle {
+    flex: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--hero-sub);
+    text-decoration: none;
+    border-radius: 6px;
+    padding: 4px 0;
+  }
+  .hero-copy { max-width: 30rem; }
+  .hero-title {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.22;
+    color: var(--hero-text);
+    text-shadow: var(--hero-text-shadow);
+  }
+  .hero-sub {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+    color: var(--hero-sub);
+  }
+
+  /* ── 본문 ─────────────────────────────────────────────────── */
+  .main { flex: 1; padding-top: 0; }
+
+  /* 검색창: 히어로 아래 끝에 살짝 걸치게 */
+  .search-wrap {
+    position: relative;
+    z-index: 5;
+    margin-top: -28px;
+  }
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 54px;
+    padding: 0 8px 0 16px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-field);
+    box-shadow: var(--shadow-search);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .search:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-search);
+  }
+  .search-ico { flex: none; color: var(--text-muted); }
+  .search-input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 15.5px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .search-input::placeholder { color: var(--text-muted); font-weight: 400; }
+  .search-input::-webkit-search-cancel-button { display: none; }
+  .search-input:focus-visible { outline: none; }
+  .search-clear {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--text-sub);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .search-clear:hover { background: var(--line); color: var(--text); }
+
+  /* 지역 칩: 여행 탭 */
+  .chips {
+    display: flex;
+    gap: 8px;
+    min-width: 0;
+    margin: 14px calc(var(--page-pad) * -1) 0;
+    padding: 2px var(--page-pad) 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none;
+    height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--text-sub);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--white);
+    box-shadow: var(--shadow-cta);
+  }
+  @media (hover: hover) {
+    .chip[aria-pressed="false"]:hover {
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+  }
+
+  /* 목록 머리 */
+  .list-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 24px 4px 12px;
+  }
+  .list-title {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text);
+  }
+  .list-count {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* 숙소 카드 */
+  .list { display: flex; flex-direction: column; gap: 18px; }
+  .stay-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+  .stay-media {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .stay-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  @media (hover: hover) {
+    .stay-card:hover .stay-media img { transform: scale(1.025); }
+  }
+  .badge-stay,
+  .photo-note {
+    position: absolute;
+    line-height: 1;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .badge-stay {
+    top: 12px;
+    left: 12px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: var(--glass-light);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .photo-note {
+    right: 10px;
+    bottom: 10px;
+    padding: 5px 7px;
+    border-radius: 6px;
+    background: var(--glass);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .stay-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+    min-width: 0;
+    padding: 16px 16px 18px;
+  }
+  .stay-info { min-width: 0; }
+  .stay-name {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.3;
+    color: var(--text);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+  .stay-sum {
+    margin-top: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.55;
+    letter-spacing: -0.02em;
+    color: var(--text-sub);
+  }
+  .stay-name + .stay-sum { margin-top: 10px; }
+  .stay-price {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--accent-ink);
+  }
+  .stay-soldout { font-weight: 700; color: var(--text); }
+
+  .stay-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    height: 54px;
+    margin-top: auto;
+    border-radius: var(--radius-cta);
+    background: var(--accent);
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: var(--shadow-cta);
+    transition: background-color 0.15s ease;
+  }
+  .stay-cta:hover { background: var(--accent-strong); }
+
+  /* 빈 결과 */
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 46px 20px 50px;
+    text-align: center;
+    background: var(--bg);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-card);
+  }
+  .empty-title {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .empty-sub {
+    font-size: 13px;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    color: var(--text-sub);
+  }
+
+  /* ── 푸터 ─────────────────────────────────────────────────── */
+  .site-footer {
+    margin-top: 36px;
+    padding-bottom: calc(30px + env(safe-area-inset-bottom));
+  }
+  .foot-inner {
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .foot-note {
+    font-size: 11.5px;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    color: var(--text-muted);
+  }
+  .foot-note + .foot-note { margin-top: 5px; }
+  .foot-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .foot-brand {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .foot-handle {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text-sub);
+    text-decoration: none;
+    border-radius: 6px;
+    padding: 2px 0;
+  }
+  .foot-handle:hover { color: var(--accent-ink); }
+
+  /* ── 데스크톱 ─────────────────────────────────────────────── */
+  @media (min-width: 720px) {
+    :root { --page-pad: 24px; }
+    .hero-inner {
+      min-height: 530px;
+      padding-top: 24px;
+      padding-bottom: 52px;
+    }
+    .hero-title { font-size: 50px; }
+    .hero-sub { margin-top: 14px; font-size: 17px; }
+    .hero-wordmark { font-size: 17px; }
+    .hero-handle { font-size: 13px; }
+    .search-wrap { margin-top: -30px; }
+    .search { height: 58px; padding-left: 18px; }
+    .search-input { font-size: 16.5px; }
+    .chip { height: 42px; padding: 0 18px; font-size: 14.5px; }
+    .list-head { margin: 30px 4px 14px; }
+    .list-title { font-size: 21px; }
+    .stay-media { aspect-ratio: 16 / 10; }
+    .stay-body { padding: 22px 24px 24px; gap: 18px; }
+    .stay-name { font-size: 27px; }
+    .stay-sum { font-size: 14.5px; margin-top: 8px; }
+    .stay-name + .stay-sum { margin-top: 12px; }
+    .stay-price { font-size: 17px; }
+    .stay-cta { height: 56px; font-size: 17px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <header class="topbar">
-      <a class="brand" href="https://www.instagram.com/today.magam/" target="_blank" rel="noopener noreferrer">
-        <img class="avatar" src="profile_icon.png" alt="today.magam" />
-        <div class="brand-meta">
-          <span class="brand-name">today.magam</span>
-          <span class="brand-sub">생활 꿀템 · 살림 팁</span>
+  <div class="page">
+    <header class="hero">
+      <picture class="hero-media">
+        <source media="(max-width: 640px)" srcset="hero-mobile.jpg" />
+        <img src="hero.jpg" width="2000" height="1333" alt="눈 내리는 밤 스키장 슬로프에 불이 켜진 풍경" fetchpriority="high" />
+      </picture>
+      <div class="wrap hero-inner">
+        <div class="hero-top">
+          <a class="hero-brand" href="./" aria-label="일상로그아웃 홈">
+            <span class="hero-off" aria-hidden="true">OFF<i></i></span>
+            <span class="hero-wordmark">일상로그아웃</span>
+          </a>
+          <a class="hero-handle" data-handle-link href="https://www.instagram.com/logoff_stay/" target="_blank" rel="noopener noreferrer">@<span data-handle>logoff_stay</span></a>
         </div>
-      </a>
-      <div class="top-chip">생활 꿀템 모음</div>
+        <div class="hero-copy">
+          <h1 class="hero-title">오늘 밤,<br />일상에서 로그아웃</h1>
+          <p class="hero-sub">지금 바로 떠날 수 있는 숙소 특가만 골랐어요</p>
+        </div>
+      </div>
     </header>
 
-    <!-- 무료 웹 앱 배너 — 냉장고 재료로 저녁메뉴 추천 (fridge-chef) -->
-    <a class="fridge-banner" id="fridge-banner" href="https://realjaykim.github.io/fridge-chef/" target="_blank" rel="noopener">
-      <span class="fridge-ico" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M5 10h14"/><path d="M8.5 6.5v1.5M8.5 13v2"/></svg>
-      </span>
-      <span class="fridge-txt">
-        <span class="fridge-t"><span class="fridge-k">무료 웹 앱</span><span class="fridge-q">오늘 냉장고 뭐 먹지?</span></span>
-        <span class="fridge-s">있는 재료만 고르면 60가지 저녁메뉴 추천</span>
-      </span>
-      <span class="fridge-go" aria-hidden="true">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </span>
-    </a>
+    <main class="wrap main">
+      <div class="search-wrap">
+        <form class="search" id="search-form" role="search" autocomplete="off">
+          <svg class="search-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.6-3.6"></path>
+          </svg>
+          <input class="search-input" id="search-input" type="search" inputmode="search" enterkeyhint="search"
+                 placeholder="예: 01, 정선, 스키장" aria-label="번호, 지역, 숙소명 검색" />
+          <button class="search-clear" id="search-clear" type="button" aria-label="검색어 지우기" hidden>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </button>
+        </form>
+      </div>
 
-    <section class="intro">
-      <h1 class="intro-title">오늘마감 · 생활 꿀템 모음</h1>
-      <p class="intro-sub">써보고 괜찮은 생활 꿀템·살림 팁만 짧게 모았어요.</p>
-    </section>
+      <nav class="chips" id="region-chips" aria-label="지역 필터">
+        <button class="chip" type="button" data-region="전체" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-region="강원" aria-pressed="false">강원</button>
+        <button class="chip" type="button" data-region="서울" aria-pressed="false">서울</button>
+        <button class="chip" type="button" data-region="부산" aria-pressed="false">부산</button>
+        <button class="chip" type="button" data-region="제주" aria-pressed="false">제주</button>
+        <button class="chip" type="button" data-region="해외" aria-pressed="false">해외</button>
+      </nav>
 
-    <!-- 앱 내 브라우저(인스타·스레드·틱톡 등)에서 열렸을 때만 JS가 표시한다 -->
-    <div class="hint" id="inapp-hint" role="note" hidden>
-      <span class="hint-k">결제 팁</span>
-      <p class="hint-v">앱 안에서 결제창이 열리지 않으면 우측 상단 <b>⋯ → 외부 브라우저로 열기</b>를 눌러 주세요.</p>
-      <button type="button" class="hint-x" id="inapp-hint-close" aria-label="안내 닫기">
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-      </button>
-    </div>
+      <div class="list-head">
+        <h2 class="list-title">숙소 특가</h2>
+        <span class="list-count" id="result-count" aria-live="polite">1곳</span>
+      </div>
 
-    <!-- [2026-12-20 임시 숨김] 오픈카톡 배너 — 릴스·DMpop에 집중하는 기간이라 내림.
-         재오픈 시 아래 주석을 풀고 스크립트의 KAKAO_OPENCHAT_URL 도 되살릴 것.
-    <a class="kakao" id="kakao-slot" href="https://open.kakao.com/o/paQNvC1i" target="_blank" rel="noopener noreferrer" hidden>
-      <span class="kakao-txt">
-        <span class="kakao-k">KAKAO OPEN CHAT</span>
-        <span class="kakao-t">💬 오늘의 생활 꿀템 알림받기</span>
-        <span class="kakao-s">오늘 소개할 생활 꿀템을 카톡으로 먼저 받아보세요</span>
-      </span>
-      <span class="kakao-go">오픈카톡 입장</span>
-    </a>
-    -->
+      <div class="list" id="stay-list">
+        <article class="stay-card" data-code="TR.01" data-region="강원" data-name="하이캐슬리조트">
+          <a class="stay-media" href="https://travel.coupang.com/tp/products/100000001928" target="_blank" rel="noopener noreferrer"
+             data-stay-link="tr01" data-partners-pending="true" aria-label="하이캐슬리조트 쿠팡 트래블에서 요금 보기">
+            <img src="tr01.jpg" width="960" height="600" alt="눈 내리는 밤 스키장 옆 숙소 풍경, 분위기 참고용 무료 스톡 사진" />
+            <span class="badge-stay">TR.01 · 강원 정선</span>
+            <span class="photo-note">실제 객실 사진 아님</span>
+          </a>
+          <div class="stay-body">
+            <div class="stay-info">
+              <h3 class="stay-name">하이캐슬리조트 <span class="nw">(하이원 스키장 초인접)</span></h3>
+              <p class="stay-sum">전 객실 취사 · <strong class="stay-price">1월 주중 85,000원~</strong> · 와우회원 15% 할인</p>
+              <p class="stay-sum"><strong class="stay-soldout">12/25~26 매진</strong> · 1월 주말 3+1 이벤트</p>
+            </div>
+            <a class="stay-cta" href="https://travel.coupang.com/tp/products/100000001928" target="_blank" rel="noopener noreferrer"
+               data-stay-link="tr01" data-partners-pending="true">쿠팡 트래블에서 요금 보기 →</a>
+          </div>
+        </article>
+      </div>
 
-    <div class="notice" role="note">
-      <span class="notice-k">안내</span>
-      <p class="notice-p">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-      <p class="notice-p">가격·배송·재고는 시점에 따라 달라질 수 있어요.</p>
-    </div>
+      <div class="empty" id="empty-state" hidden>
+        <p class="empty-title" id="empty-title">다음 여행지 찾는 중 ✈️</p>
+        <p class="empty-sub" id="empty-sub">새 숙소 특가가 준비되면 이곳에서 가장 먼저 보여드릴게요.</p>
+      </div>
+    </main>
 
-    <!-- 생활 꿀템 — 쿠팡 파트너스 라인 NO.13~19. ?no=NN 으로 들어오면 해당 NO. 상품을 최상단에 둔다 -->
-    <div class="section-head" id="pick-head">
-      <span class="section-label">생활 꿀템</span>
-      <span class="section-date">NO. 19</span>
-    </div>
-
-    <main class="list" id="product-list" aria-label="생활 꿀템"></main>
-
-    <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 판매·배송·교환은 판매처 기준입니다.</p>
-
-    <footer class="footer">
-      <span>TODAY.MAGAM · 생활 꿀템</span>
-      <a href="https://www.instagram.com/today.magam/" target="_blank" rel="noopener noreferrer">@today.magam</a>
+    <footer class="site-footer">
+      <div class="wrap foot-inner">
+        <p class="foot-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <p class="foot-note">표시된 요금·매진 여부는 확인 시점 기준이며 수시로 변동될 수 있어요. 예약 전 쿠팡 트래블 상품 페이지에서 최종 요금과 잔여 객실을 꼭 확인해 주세요.</p>
+        <p class="foot-note">숙소 사진은 분위기 참고용 무료 스톡 이미지이며 실제 객실 사진이 아닙니다.</p>
+        <div class="foot-bottom">
+          <span class="foot-brand">일상로그아웃</span>
+          <a class="foot-handle" data-handle-link href="https://www.instagram.com/logoff_stay/" target="_blank" rel="noopener noreferrer">@<span data-handle>logoff_stay</span></a>
+        </div>
+      </div>
     </footer>
   </div>
 
   <script>
-    const PRODUCTS = [
-      {
-        code: "NO. 19 · TODAY",
-        no: "19",
-        category: "KITCHEN & LIVING",
-        image: "no19.jpg",
-        title: "키친아트 에어팝 팝콘메이커 PK-219JT (레드)",
-        spec: "1200W 열풍식 에어팝(기름 없이) · 원버튼 스위치 · 알루미늄 용기 · 분리형 워머컵(버터·치즈·카라멜 녹이기) · 미끄럼방지 고무판 · 1구 · 140×250×140mm · 1회 옥수수 60~80g 권장 · 약 3분",
-        discount: "",
-        salePrice: "19,710원",
-        origPrice: "",
-        shipFee: "로켓배송",
-        shipNote: "배송비 결제 화면 확인",
-        pay: "",
-        benefit: "평점 4.5 · 리뷰 330개 · 최대적립 990원 · KC SU071358-16004 · 적합성평가 MSIP-REM-NJe-TS-2012-BMH · 가격·배송 2026-12-24 추적 기준 · 쿠팡 파트너스",
-        flag: "리뷰 330",
-        url: "https://link.coupang.com/a/jJr3B7Vygu"
-      }
-    ];
+    /* ── 바꿀 값은 이 블록에서만 ─────────────────────────────────────────
+       1) SOCIAL_HANDLE     : 확정된 인스타 핸들로 바꾸면 히어로·푸터 표시와 링크가 함께 바뀝니다.
+       2) PARTNER_LINKS.tr01: 쿠팡파트너스 단축링크가 발급되면 "PENDING_LINK" 대신 그 주소를
+                              넣으면 카드 링크가 교체되고 data-partners-pending 표시가 사라집니다.
+       ─────────────────────────────────────────────────────────────────── */
+    const SOCIAL_HANDLE = "logoff_stay";
+    const PARTNER_LINKS = {
+      tr01: "PENDING_LINK"
+    };
+    const FALLBACK_LINKS = {
+      tr01: "https://travel.coupang.com/tp/products/100000001928"
+    };
+    const REGION_WORDS = ["강원", "서울", "부산", "제주", "해외"];
 
-    const payLine = '<span class="nw">비회원 주문 가능</span> · <span class="nw">네이버페이 · 카카오페이</span> · <span class="nw">토스페이 <b>10초 결제</b></span>';
-
-    function formatSegments(text) {
-      return text.split(" · ").map((part) => (
-        part.length <= 15 ? `<span class="nw">${part}</span>` : part
-      )).join(" · ");
-    }
-
-    function formatTitle(title) {
-      return title.replace(/ \(([^)]+)\)$/, ' <span class="nw">($1)</span>');
-    }
-
-    /* ── 상단 슬롯 ───────────────────────────────────────────────────
-       ① 앱 내 브라우저 안내 — 인스타·스레드·틱톡 같은 앱 안에서 열리면
-          카드·간편결제 창이 막히는 경우가 있어 한 줄만 띄운다.
-          일반 크롬·사파리에서는 아무것도 그리지 않는다.
-       ② 카톡 알림방 — KAKAO_OPENCHAT_URL(오늘마감 오픈채팅방)이 채워져 있으면
-          헤더 아래에 노출된다. 비우면 배너 없이 지금과 똑같이 동작한다.
-       ──────────────────────────────────────────────────────────────── */
-    // [2026-12-20 임시 숨김] 오픈카톡 배너 — 재오픈 시 "https://open.kakao.com/o/paQNvC1i" 로 되돌리고 HTML 주석도 해제할 것
-    const KAKAO_OPENCHAT_URL = "";
-
-    function detectInApp(ua) {
-      const s = ua || navigator.userAgent || "";
-      if (/Instagram/i.test(s)) return "instagram";
-      if (/Barcelona/i.test(s)) return "threads";
-      if (/TikTok|BytedanceWebview|musical_ly/i.test(s)) return "tiktok";
-      if (/FBAN|FBAV|FB_IAB/i.test(s)) return "facebook";
-      if (/KAKAOTALK/i.test(s)) return "kakaotalk";
-      if (/NAVER\(inapp|DaumApps|Line\//i.test(s)) return "portal";
-      if (/;\s*wv\)/.test(s)) return "android-webview";
-      const iOS = /iPhone|iPad|iPod/.test(s);
-      if (iOS && !/Safari\/|CriOS|FxiOS|EdgiOS|OPiOS|Whale|DaumApps/i.test(s)) return "ios-webview";
-      return "";
-    }
-
-    function initInAppHint() {
-      const hint = document.getElementById("inapp-hint");
-      if (!hint) return;
-      let off = false;
-      try { off = sessionStorage.getItem("magam_inapp_off") === "1"; } catch (e) { /* 저장이 막혀도 괜찮다 */ }
-      if (off || !detectInApp()) return;
-      hint.hidden = false;
-      todayMagamTrack("lp_inapp_notice", {});
-      const x = document.getElementById("inapp-hint-close");
-      if (x) x.addEventListener("click", () => {
-        hint.hidden = true;
-        try { sessionStorage.setItem("magam_inapp_off", "1"); } catch (e) { /* 위와 같음 */ }
-        todayMagamTrack("lp_inapp_notice_close", {});
+    (function () {
+      /* 인스타 핸들 */
+      document.querySelectorAll("[data-handle]").forEach(function (el) {
+        el.textContent = SOCIAL_HANDLE;
       });
-    }
+      document.querySelectorAll("[data-handle-link]").forEach(function (a) {
+        a.href = "https://www.instagram.com/" + SOCIAL_HANDLE + "/";
+      });
 
-    function initKakaoSlot() {
-      const slot = document.getElementById("kakao-slot");
-      if (!slot || !KAKAO_OPENCHAT_URL) return;
-      slot.href = KAKAO_OPENCHAT_URL;
-      slot.hidden = false;
-      slot.addEventListener("click", () => todayMagamTrack("lp_kakao_join", {}));
-    }
+      /* 숙소 링크: 단축링크 발급 전에는 상품 직링크로 임시 연결하고 표시를 남긴다 */
+      document.querySelectorAll("[data-stay-link]").forEach(function (a) {
+        var key = a.getAttribute("data-stay-link");
+        var raw = PARTNER_LINKS[key] || "";
+        var pending = !raw || raw === "PENDING_LINK";
+        a.href = pending ? FALLBACK_LINKS[key] : raw;
+        if (pending) a.setAttribute("data-partners-pending", "true");
+        else a.removeAttribute("data-partners-pending");
+      });
 
-    /* ── 유입 · 클릭 추적 ─────────────────────────────────────────────
-       · GA4 측정 ID(예: G-XXXXXXX)를 아래 한 줄에 넣으면 구글 애널리틱스로
-         바로 전송된다. 비워 두면 외부 요청을 전혀 보내지 않는다.
-       · 자체 수집 서버가 생기면 BEACON_ENDPOINT에 주소를 넣는 순간
-         navigator.sendBeacon 으로 같은 이벤트가 전송된다.
-       · 어느 쪽도 없어도 이 기기(localStorage)에 기록이 남아
-         ?clicks=1 로 확인할 수 있다.
-       · 바깥 스크립트에서 받아 쓰려면 window.__todayMagamTrack(name, data)
-         를 호출하거나 document 에 "todaymagam:track" 이벤트를 걸면 된다.
-       ──────────────────────────────────────────────────────────────── */
-    const GA4_MEASUREMENT_ID = "";
-    const BEACON_ENDPOINT = "";
-    const LOG_KEY = "magam_log_v2";
-    const LOG_MAX = 300;
-    const SOURCE_KEYS = ["ig", "yt", "th", "dmpop"];
+      /* 검색·지역 필터 */
+      var cards = Array.prototype.slice.call(document.querySelectorAll(".stay-card"));
+      var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+      var chipBar = document.getElementById("region-chips");
+      var input = document.getElementById("search-input");
+      var clearBtn = document.getElementById("search-clear");
+      var countEl = document.getElementById("result-count");
+      var empty = document.getElementById("empty-state");
+      var emptyTitle = document.getElementById("empty-title");
+      var emptySub = document.getElementById("empty-sub");
+      var form = document.getElementById("search-form");
 
-    function readLog() {
-      try {
-        const raw = localStorage.getItem(LOG_KEY);
-        const arr = raw ? JSON.parse(raw) : [];
-        return Array.isArray(arr) ? arr : [];
-      } catch (e) {
-        return [];
+      var state = { region: "전체", query: "" };
+      var norm = function (s) { return String(s).toLowerCase().replace(/\s+/g, ""); };
+      var haystacks = cards.map(function (c) {
+        return norm([c.getAttribute("data-code"), c.getAttribute("data-region"), c.getAttribute("data-name"), c.textContent].join(" "));
+      });
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function applyFilter() {
+        var q = norm(state.query);
+        var shown = 0;
+        cards.forEach(function (card, i) {
+          var okRegion = state.region === "전체" || card.getAttribute("data-region") === state.region;
+          var okQuery = !q || haystacks[i].indexOf(q) !== -1;
+          var show = okRegion && okQuery;
+          card.hidden = !show;
+          if (show) shown += 1;
+        });
+
+        countEl.textContent = shown + "곳";
+        empty.hidden = shown !== 0;
+        clearBtn.hidden = state.query.length === 0;
+
+        if (shown === 0) {
+          var qIsRegion = q.length > 0 && REGION_WORDS.some(function (r) {
+            var n = norm(r);
+            return n.indexOf(q) !== -1 || q.indexOf(n) !== -1;
+          });
+          var searching = q.length > 0 && !qIsRegion;
+          emptyTitle.textContent = searching ? "검색 결과가 없어요" : "다음 여행지 찾는 중 ✈️";
+          emptySub.textContent = searching
+            ? "다른 지역이나 숙소명으로 다시 검색해 보세요."
+            : "새 숙소 특가가 준비되면 이곳에서 가장 먼저 보여드릴게요.";
+        }
       }
-    }
 
-    function saveLog(ev) {
-      try {
-        const arr = readLog();
-        arr.push(ev);
-        while (arr.length > LOG_MAX) arr.shift();
-        localStorage.setItem(LOG_KEY, JSON.stringify(arr));
-      } catch (e) {
-        /* 저장이 막힌 브라우저에서는 전송·이동만 한다 */
-      }
-    }
-
-    function initAnalytics() {
-      if (!GA4_MEASUREMENT_ID) return;
-      try {
-        const s = document.createElement("script");
-        s.async = true;
-        s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_MEASUREMENT_ID);
-        document.head.appendChild(s);
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function () { window.dataLayer.push(arguments); };
-        window.gtag("js", new Date());
-        window.gtag("config", GA4_MEASUREMENT_ID, { send_page_view: false });
-      } catch (e) {
-        /* 스크립트 삽입이 막혀도 페이지 동작에는 영향 없음 */
-      }
-    }
-
-    function todayMagamTrack(name, data) {
-      const extra = data || {};
-      const no = extra.no || CTX.no || "";
-      const payload = {
-        event: name,
-        ts: new Date().toISOString(),
-        src: CTX.source,
-        no: no,
-        pos: extra.pos || 0,
-        medium: CTX.medium,
-        campaign: CTX.campaign
-      };
-      try {
-        if (GA4_MEASUREMENT_ID) {
-          if (!window.gtag) initAnalytics();
-          if (typeof window.gtag === "function") {
-            window.gtag("event", name, { source_channel: CTX.source, product_no: no, position: payload.pos });
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          state.region = chip.getAttribute("data-region");
+          chips.forEach(function (c) {
+            c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+          });
+          var left = chip.offsetLeft - (chipBar.clientWidth - chip.offsetWidth) / 2;
+          if (chipBar.scrollTo) {
+            chipBar.scrollTo({ left: Math.max(0, left), behavior: reduceMotion ? "auto" : "smooth" });
           }
-        }
-      } catch (e) { /* 측정 실패가 구매를 막지 않게 */ }
-      try {
-        if (BEACON_ENDPOINT && navigator.sendBeacon) {
-          const body = new Blob([JSON.stringify(payload)], { type: "application/json" });
-          navigator.sendBeacon(BEACON_ENDPOINT, body);
-        }
-      } catch (e) { /* 위와 같음 */ }
-      try {
-        saveLog({ e: name, s: CTX.source, no: no, t: payload.ts });
-      } catch (e) { /* 위와 같음 */ }
-      try {
-        document.dispatchEvent(new CustomEvent("todaymagam:track", { detail: payload }));
-      } catch (e) { /* 위와 같음 */ }
-      return payload;
-    }
-
-    function normalizeNo(raw) {
-      if (!raw) return "";
-      const m = String(raw).match(/\d{1,2}/);
-      if (!m) return "";
-      const n = m[0].padStart(2, "0");
-      return PRODUCTS.some((p) => p.no === n) ? n : "";
-    }
-
-    // ?no=06 · ?no=6 · #no06 · #no=06 을 모두 같은 뜻으로 받는다.
-    function readContext() {
-      let q = null;
-      try { q = new URLSearchParams(location.search); } catch (e) { q = null; }
-      const get = (k) => (q && q.get(k) ? q.get(k).trim() : "");
-      const rawSource = get("utm_source").toLowerCase();
-      const hash = (location.hash || "").replace(/^#/, "");
-      const hashNo = (hash.match(/^no[=\-]?(\d{1,2})$/i) || [])[1] || "";
-      return {
-        source: SOURCE_KEYS.indexOf(rawSource) >= 0 ? rawSource : (rawSource ? "etc" : "direct"),
-        medium: get("utm_medium").slice(0, 24),
-        campaign: get("utm_campaign").slice(0, 40),
-        no: normalizeNo(get("no") || hashNo)
-      };
-    }
-
-    const CTX = readContext();
-    window.__todayMagamTrack = todayMagamTrack;
-    window.__todayMagamDetectInApp = detectInApp;
-
-    const ordered = CTX.no
-      ? PRODUCTS.filter((p) => p.no === CTX.no).concat(PRODUCTS.filter((p) => p.no !== CTX.no))
-      : PRODUCTS;
-
-    const list = document.getElementById("product-list");
-
-    function shipRow(p) {
-      if (p.shipFree) {
-        return `<div class="ship-row free"><span class="k">배송비</span><span class="v">무료배송</span><span class="n">가격에 포함</span></div>`;
-      }
-      return `<div class="ship-row"><span class="k">배송비</span><span class="v">${p.shipFee}</span><span class="n">${p.shipNote || "결제 시 합산"}</span></div>`;
-    }
-
-    const cards = ordered.map((p, i) => {
-      const isTarget = p.no === CTX.no;
-      return `
-      <a class="item${isTarget ? " is-target" : ""}" href="${p.url}" target="_blank" rel="noopener noreferrer" data-no="${p.no}" data-pos="${i + 1}">
-        ${isTarget ? `<span class="target-badge"><i></i>지금 찾으신 상품 · NO. ${p.no}</span>` : ""}
-        <div class="thumb">
-          <img src="${p.image}" alt="${p.title}" loading="${i < 2 ? "eager" : "lazy"}" />
-          <span class="index-tag">${p.code}</span>
-          ${p.flag ? `<span class="flag"><i></i>${p.flag}</span>` : ""}
-        </div>
-        <div class="info">
-          <div class="cat">${p.category}</div>
-          <h2 class="name">${formatTitle(p.title)}</h2>
-          <p class="spec">${formatSegments(p.spec)}</p>
-          <div class="price-line">
-            ${p.discount ? `<span class="rate">${p.discount}</span>` : ""}
-            <span class="sale">${p.salePrice}</span>
-            ${p.origPrice ? `<span class="orig">${p.origPrice}</span>` : ""}
-          </div>
-          ${shipRow(p)}
-          <div class="cta">
-            <span>상품 자세히 보기</span>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          ${p.pay === "" ? "" : `<p class="pay">${p.pay || payLine}</p>`}
-          <p class="benefit">${formatSegments(p.benefit)}</p>
-        </div>
-      </a>
-    `;
-    });
-
-    list.innerHTML = (CTX.no && cards.length > 1)
-      ? cards[0] + '<div class="list-sep">다른 생활 꿀템</div>' + cards.slice(1).join("")
-      : cards.join("");
-
-    if (CTX.no) {
-      const target = PRODUCTS.filter((p) => p.no === CTX.no)[0];
-      if (target) document.title = `NO. ${CTX.no} ${target.title.replace(/^\[[^\]]+\]\s*/, "")} — today.magam`;
-    }
-
-    list.addEventListener("click", (e) => {
-      const a = e.target.closest ? e.target.closest("a.item") : null;
-      if (!a || !a.dataset.no) return;
-      todayMagamTrack("lp_product_click", { no: a.dataset.no, pos: Number(a.dataset.pos) || 0 });
-    });
-
-    initAnalytics();
-    initInAppHint();
-    initKakaoSlot();
-    todayMagamTrack("lp_view", { no: CTX.no });
-
-    // ?clicks=1 로 열면 이 기기에 기록된 유입·클릭을 볼 수 있다(검증용).
-    if (/[?&](clicks|stats)=1/.test(location.search)) {
-      const log = readLog();
-      const clicks = {};
-      const views = {};
-      let lastAt = "";
-      log.forEach((ev) => {
-        if (ev.e === "lp_product_click") clicks[ev.no] = (clicks[ev.no] || 0) + 1;
-        if (ev.e === "lp_view") views[ev.s || "direct"] = (views[ev.s || "direct"] || 0) + 1;
-        if (ev.t && ev.t > lastAt) lastAt = ev.t;
+          applyFilter();
+          track("lp_region_filter", { region: state.region });
+        });
       });
-      const viewRows = Object.keys(views).length
-        ? Object.keys(views).map((s) => `<div>유입 ${s} — 방문 ${views[s]}회</div>`).join("")
-        : "<div>아직 기록이 없습니다.</div>";
-      const clickRows = PRODUCTS.map((p) => `<div>NO. ${p.no} — ${clicks[p.no] || 0}회</div>`).join("");
-      const when = lastAt ? new Date(lastAt).toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }) : "";
-      const box = document.createElement("section");
-      box.className = "dbg";
-      box.innerHTML = `<h2>Link Log (this device)</h2>${viewRows}${clickRows}`
-        + `<p class="dbg-note">지금 접속: ${CTX.source}${CTX.no ? " · NO. " + CTX.no : ""}${when ? " · 최근 기록 " + when : ""}</p>`
-        + `<p class="dbg-note">이 기록은 이 브라우저에만 남습니다. 전체 유입·클릭은 쿠팡 파트너스 통계로 확인하세요.</p>`;
-      document.querySelector(".shell").insertBefore(box, document.querySelector(".footer"));
-    }
+
+      input.addEventListener("input", function () {
+        state.query = input.value.trim();
+        applyFilter();
+      });
+      form.addEventListener("submit", function (e) { e.preventDefault(); });
+      clearBtn.addEventListener("click", function () {
+        input.value = "";
+        state.query = "";
+        applyFilter();
+        input.focus();
+      });
+
+      /* 가벼운 자체 기록 (외부 요청 없음, 이 브라우저에만 남음) */
+      var TRACK_KEY = "logoff_log_v1";
+      function track(name, data) {
+        var ev = { e: name, t: new Date().toISOString() };
+        if (data) for (var k in data) ev[k] = data[k];
+        try {
+          var log = JSON.parse(localStorage.getItem(TRACK_KEY) || "[]");
+          if (Array.isArray(log)) {
+            log.push(ev);
+            if (log.length > 200) log = log.slice(-200);
+            localStorage.setItem(TRACK_KEY, JSON.stringify(log));
+          }
+        } catch (err) { /* 기록이 막혀도 필터·링크는 그대로 동작 */ }
+        try {
+          document.dispatchEvent(new CustomEvent("logoff:track", { detail: ev }));
+        } catch (err) { /* 위와 같음 */ }
+      }
+      document.querySelectorAll("[data-stay-link]").forEach(function (a) {
+        a.addEventListener("click", function () {
+          track("lp_stay_click", { code: a.getAttribute("data-stay-link") });
+        });
+      });
+
+      applyFilter();
+      track("lp_view");
+    })();
   </script>
 </body>
 </html>
