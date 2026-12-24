@@ -25,7 +25,7 @@
       --text-sub: #66666b;
       --text-muted: #9a9aa0;
       --line: #ebebee;
-      --accent: #e02d26;
+      --accent: #427FF7;
       --btn: #111111;
       --btn-hover: #262629;
     }
@@ -477,10 +477,10 @@
     /* ?no=06 으로 들어온 상품 카드 강조 */
     .item.is-target {
       padding: 12px;
-      border: 1px solid #f2d5d3;
+      border: 1px solid #d6e1f8;
       border-radius: 16px;
-      background: #fffdfd;
-      box-shadow: 0 10px 24px rgba(17, 17, 17, 0.035);
+      background: #fafcff;
+      box-shadow: 0 10px 24px rgba(66, 127, 247, 0.08);
     }
     .target-badge {
       display: inline-flex;
@@ -491,7 +491,7 @@
       font-weight: 700;
       letter-spacing: -0.01em;
       color: var(--accent);
-      background: #fff2f1;
+      background: #eaf1ff;
       padding: 4px 8px;
       border-radius: 5px;
     }
@@ -701,25 +701,18 @@
     <div class="notice" role="note">
       <span class="notice-k">안내</span>
       <p class="notice-p">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-      <p class="notice-p">기존 게시물에 소개한 단독특가 상품은 캐치셀 제휴 링크로 연결되며, 구매 시 일정 수수료를 받을 수 있습니다.</p>
+      <p class="notice-p">가격·배송·재고는 시점에 따라 달라질 수 있어요.</p>
     </div>
 
-    <!-- 생활 꿀템 Top 3 — 쿠팡 파트너스 카드. ?no=NN 으로 들어오면 숨기고 해당 NO. 상품을 최상단에 둔다 -->
-    <div class="section-head" id="coupang-head">
+    <!-- 생활 꿀템 — 쿠팡 파트너스 라인 NO.13~19. ?no=NN 으로 들어오면 해당 NO. 상품을 최상단에 둔다 -->
+    <div class="section-head" id="pick-head">
       <span class="section-label">생활 꿀템</span>
-      <span class="section-date" id="today-date"></span>
+      <span class="section-date">NO. 19</span>
     </div>
 
-    <main class="list" id="coupang-list" aria-label="생활 꿀템 Top 3"></main>
+    <main class="list" id="product-list" aria-label="생활 꿀템"></main>
 
-    <div class="section-head section-head-sub" id="pick-head">
-      <span class="section-label">지난 픽</span>
-      <span class="section-date">NO. 01 – 19</span>
-    </div>
-
-    <main class="list" id="product-list"></main>
-
-    <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 기존 게시물에 소개된 단독특가 상품은 캐치셀 제휴(어필리에이트) 링크로 연결되며, 구매 시 일정 수수료를 받을 수 있습니다. 판매·배송·교환은 판매처 기준입니다.</p>
+    <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 판매·배송·교환은 판매처 기준입니다.</p>
 
     <footer class="footer">
       <span>TODAY.MAGAM · 생활 꿀템</span>
@@ -728,55 +721,6 @@
   </div>
 
   <script>
-    // 생활 꿀템 Top 3 — 쿠팡 파트너스 (2026-12-20). 정확한 금액은 여기(페이지)에만 표시.
-    const COUPANG_ITEMS = [
-      {
-        id: "cp1",
-        rank: "1위",
-        category: "BATH & LIVING",
-        image: "item1.png",
-        title: "퓨어썸 필터 샤워기 (혼합색상)",
-        spec: "1세대 필터 샤워기 · 세정 필터 내장 · 206개 미세홀 살수판 · 정수기용 필터로 녹물·불순물 거름 · 설치 30초",
-        discount: "65%",
-        salePrice: "13,900원",
-        origPrice: "40,000원",
-        flag: "리뷰 25,704",
-        ship: "무료배송 · 빠른배송",
-        benefit: "쿠폰가 기준 · 일반판매가 19,900원 · 별점 4.7점 · 한 달간 2,000명 이상 구매",
-        url: "https://link.coupang.com/a/jCe5OedvQy"
-      },
-      {
-        id: "cp2",
-        rank: "2위",
-        category: "HOME & LIVING",
-        image: "item3.png",
-        title: "홈플래닛 초음파 가습기 4L (RD210/화이트)",
-        spec: "4L 대용량 · 16시간 연속가습 · 상부급수 · 분무량 조절 · 자동 정지 · 무드등 · 타이머",
-        discount: "64%",
-        salePrice: "17,690원",
-        origPrice: "49,500원",
-        flag: "리뷰 52,258",
-        ship: "무료배송 · 빠른배송",
-        benefit: "쿠폰가 기준 · 일반판매가 23,690원 · 별점 4.6점 · 한 달간 1만 명 이상 구매",
-        url: "https://link.coupang.com/a/jCfjLpxVGS"
-      },
-      {
-        id: "cp3",
-        rank: "3위",
-        category: "KITCHEN & LIVING",
-        image: "item2.png",
-        title: "홈플래닛 전동 멀티 다지기 2L (MC421A-CB)",
-        spec: "500W 모터 · 2L 유리 용기 · 2단계 속도 조절 · 마늘·양파 3초 컷",
-        discount: "76%",
-        salePrice: "13,890원",
-        origPrice: "59,000원",
-        flag: "리뷰 10,946",
-        ship: "무료배송 · 빠른배송",
-        benefit: "쿠폰가 기준 · 일반판매가 19,890원 · 별점 4.5점 · 한 달간 1,000명 이상 구매",
-        url: "https://link.coupang.com/a/jCePIVqNyK"
-      }
-    ];
-
     const PRODUCTS = [
       {
         code: "NO. 19 · TODAY",
@@ -794,296 +738,6 @@
         benefit: "평점 4.5 · 리뷰 330개 · 최대적립 990원 · KC SU071358-16004 · 적합성평가 MSIP-REM-NJe-TS-2012-BMH · 가격·배송 2026-12-24 추적 기준 · 쿠팡 파트너스",
         flag: "리뷰 330",
         url: "https://link.coupang.com/a/jJr3B7Vygu"
-      },
-      {
-        code: "NO. 18",
-        no: "18",
-        category: "KITCHEN & LIVING",
-        image: "no18.jpg",
-        title: "오펠 핸드믹서 OFM-309 (화이트)",
-        spec: "200W · 5단계 속도조절 + 터보(펄스) 버튼 · 거품기(비터) 2개 + 반죽기(훅) 2개 · SS304 스테인리스 액세서리 · 액세서리 보관함 · 열배출구 · 안전스위치 · 정격시간 5분 · 1.14kg · 200×206×95mm",
-        discount: "",
-        salePrice: "23,990원",
-        origPrice: "",
-        shipFee: "로켓배송",
-        shipNote: "배송비 결제 화면 확인",
-        pay: "",
-        benefit: "리뷰 18,896개 · 평점 5.0 표시 · 최대적립 1,195원 · KC JU071092-17001 · 적합성평가 MSIP-REI-OFL-OFM-309 · 가격·배송 2026-12-24 추적 기준 · 쿠팡 파트너스",
-        flag: "리뷰 18,896",
-        url: "https://link.coupang.com/a/jJrXEnWAMu"
-      },
-      {
-        code: "NO. 17",
-        no: "17",
-        category: "KITCHEN & LIVING",
-        image: "no17.jpg",
-        title: "키친플라워 쿠킨 캠프 접이식 전기포트 1.3L (KEK-FTK1300SR)",
-        spec: "접이식 실리콘 몸체 · 접었을 때 9.5cm · 펼치면 1.3L · 600W · 2단 화력 다이얼(OFF / 1단 보통 화력 / 2단 높은 화력) · 304 스테인리스 가열판 · 프리볼트 100–120V / 220–240V 전환 스위치 · 분리형 뚜껑·전원 코드 · 찜판·보관 파우치 포함",
-        discount: "",
-        salePrice: "24,970원",
-        origPrice: "26,010원",
-        shipFee: "로켓배송",
-        shipNote: "무료배송",
-        pay: "",
-        benefit: "리뷰 173건 · 토스쇼핑 4.6/5 · KC 안전인증 HU071341-24025A · 가격·배송 2026-12-23 추적 기준 · 쿠팡 파트너스",
-        flag: "리뷰 173",
-        url: "https://link.coupang.com/a/jIhG0EEAcS"
-      },
-      {
-        code: "NO. 16",
-        no: "16",
-        category: "KITCHEN & LIVING",
-        image: "no16.jpg",
-        title: "nimin 무선 전동 칼갈이 3초 초고속 자동 연마기 + 숫돌 세트 (S858-1 · 실버)",
-        spec: "2단계 연마(거친 홈 → 고운 홈) · 무선 USB-C 5V/1A 10W · 바닥 흡착패드 · 쇳가루 받침 · 가위 갈이 · 숫돌 세트 포함 · 205×80×65mm · KC R-R-wGT-S858-1",
-        discount: "",
-        salePrice: "25,120원",
-        origPrice: "26,160원",
-        shipFee: "로켓배송",
-        shipNote: "무료배송",
-        pay: "",
-        benefit: "리뷰 1,164개 · 별점 4.6 · 와우할인가 24,860원 · 안전인증 YU10903-21004 · 가격·배송 2026-12-22 추적 기준 · 쿠팡 파트너스",
-        flag: "리뷰 1,164",
-        url: "https://link.coupang.com/a/jEYM59rDum"
-      },
-      {
-        code: "NO. 15",
-        no: "15",
-        category: "KITCHEN & LIVING",
-        image: "no15.jpg",
-        title: "아스토니쉬 뉴 기름때 제거 클리너 제트 (750ml · 분무기형)",
-        spec: "기름때 분해(이펙티브 멜팅) · 살균 99.9% 테스트 · 렌지후드·가스레인지·에어프라이어·전자렌지·오븐 안쪽 · 750ml · 영국 아스토니쉬",
-        discount: "",
-        salePrice: "12,800원",
-        origPrice: "",
-        shipFee: "로켓배송",
-        shipNote: "배송비 결제 화면 확인",
-        pay: "",
-        benefit: "리뷰 4,469개 · 별점 4.5 · 안전확인대상 생활화학제품 승인번호 FB24-01-0204 · 가격·배송 2026-12-22 추적 기준 · 쿠팡 파트너스",
-        flag: "리뷰 4,469",
-        url: "https://link.coupang.com/a/jGmxYcxTIO"
-      },
-      {
-        code: "NO. 14",
-        no: "14",
-        category: "BATH & LIVING",
-        image: "no14.jpg",
-        title: "SOVI 무선 전동 청소솔 (YF-802 · 7종 브러시)",
-        spec: "분당 400회전(2단계 300/400RPM) · 각도 변경 · 길이 35/75/107cm · 교체형 브러시 7종 · C타입 충전 · LED 표시등 · 충전식 무선",
-        discount: "66%",
-        salePrice: "19,990원",
-        origPrice: "60,000원",
-        shipFee: "판매자로켓",
-        shipNote: "무료배송",
-        pay: "",
-        benefit: "와우 가입 쿠폰 적용 시 15,990원 · 별점 5.0 (리뷰 145개) · 한 달간 200명 이상 구매 · 쿠팡 파트너스",
-        flag: "리뷰 145",
-        url: "https://link.coupang.com/a/jEsKTRgQkm"
-      },
-      {
-        code: "NO. 13",
-        no: "13",
-        category: "KITCHEN & LIVING",
-        image: "no13.jpg",
-        title: "해브유 가정용 무선 진공 포장기 (자동 진공 밀봉기 · 빅 사이즈)",
-        spec: "65KPa 흡입력 · 30cm 빅 사이즈 밀봉 폭 · 건식·습식 겸용 · 원터치 자동 밀봉 · 자석 부착 · 1500mAh",
-        discount: "53%",
-        salePrice: "19,700원",
-        origPrice: "42,000원",
-        shipFee: "로켓배송",
-        shipNote: "19,800원 이상 무료",
-        pay: "",
-        benefit: "와우 가입 쿠폰 적용 시 15,700원 · 별점 4.5 (리뷰 667개) · 한 달간 400명 이상 구매 · 쿠팡 파트너스",
-        flag: "리뷰 667",
-        url: "https://link.coupang.com/a/jEsnzFb4mW"
-      },
-      {
-        code: "NO. 12",
-        no: "12",
-        category: "HOME & LIVING",
-        image: "no12.jpg",
-        title: "디엔 보풀먹보 보풀제거기 (AO-LV77)",
-        spec: "6중 날 · 최대 10,000RPM · 3단계 · 스마트 디스플레이 · C타입 USB 충전 · 160g",
-        discount: "",
-        salePrice: "12,900원",
-        origPrice: "",
-        shipFree: true,
-        benefit: "시중 7만 원대 · 평일 23시 이전 결제 당일출고 · 안전 보호망 + 오토스프링",
-        flag: "",
-        url: "https://link.catchsell.co.kr/Xv4xML1U"
-      },
-      {
-        code: "NO. 11",
-        no: "11",
-        category: "HOME & LIVING",
-        image: "no11.jpg",
-        title: "[쿠팸] M5 휴대용 미니 믹서기 (400ml)",
-        spec: "400ml · 12중 스테인리스(304) 칼날 · 최대 22,000RPM · C타입 충전 · 528g",
-        discount: "",
-        salePrice: "23,200원",
-        origPrice: "35,800원",
-        shipFee: "3,500원",
-        shipNote: "한진택배",
-        benefit: "컬러 3종 동일가 · 평일 15시 이전 주문 당일출고 · 배송비 포함 26,700원",
-        flag: "",
-        url: "https://link.catchsell.co.kr/4L3CV9Gz"
-      },
-      {
-        code: "NO. 10",
-        no: "10",
-        category: "HOME & LIVING",
-        image: "no10.jpg",
-        title: "아이랩 2in1 듀플 무선 청소기",
-        spec: "40,000 RPM · 4,000 Pa 흡입력 · 흡입+송풍 2in1 · 267g · USB-C 충전",
-        discount: "",
-        salePrice: "19,900원",
-        origPrice: "",
-        shipFee: "3,000원",
-        shipNote: "결제 시 합산",
-        benefit: "노즐 2종 포함 · 2,000mAh×2 (약 18분 사용)",
-        flag: "",
-        url: "https://link.catchsell.co.kr/NrcaqeUd"
-      },
-      {
-        code: "NO. 09",
-        no: "09",
-        category: "FOOD & GROCERY",
-        image: "no09.jpg",
-        title: "하나하나 정성스럽게 빚어낸 해담옥 떡갈비 120g 5개 외",
-        spec: "개당 120g 5개 · 개별 진공포장 · 국내산 돼지갈비살 · HACCP 인증",
-        discount: "30%",
-        salePrice: "6,900원",
-        origPrice: "9,900원",
-        shipFee: "4,000원",
-        shipNote: "롯데택배",
-        benefit: "평일 09:30 이전 주문 당일출고 · 전자레인지 1~2분",
-        flag: "",
-        url: "https://link.catchsell.co.kr/oUXturHd"
-      },
-      {
-        code: "NO. 08",
-        no: "08",
-        category: "FOOD & GROCERY",
-        image: "no08.jpg",
-        title: "국내산 닭 솥뚜껑 닭볶음탕 1kg",
-        spec: "국내산 닭고기 84% 양념육 1kg · 물 붓고 15~20분 · HACCP 인증",
-        discount: "",
-        salePrice: "9,900원",
-        origPrice: "",
-        shipFee: "3,500원",
-        shipNote: "한진택배",
-        benefit: "오전 10시 이전 주문 당일출고 · 냉동 24개월 보관",
-        flag: "",
-        url: "https://link.catchsell.co.kr/yH6vC3GU"
-      },
-      {
-        code: "NO. 07",
-        no: "07",
-        category: "FOOD & GROCERY",
-        image: "no07.jpg",
-        title: "[밥도둑] 구수함과 감칠맛 가득! 돌게된장찌개 1통 외",
-        spec: "국내산 민꽃게 36.6% · 애호박·양파·청양고추 · 물만 붓고 끓이면 끝",
-        discount: "",
-        salePrice: "5,500원",
-        origPrice: "",
-        shipFee: "3,500원",
-        shipNote: "장바구니 묶음배송 가능",
-        benefit: "보존료 무첨가 · 냉장 4일 / 냉동 1년",
-        flag: "",
-        url: "https://link.catchsell.co.kr/EwZdeqiK"
-      },
-      {
-        code: "NO. 06",
-        no: "06",
-        category: "HOME & LIVING",
-        image: "no06.jpg",
-        title: "[와커] 거꾸로 올라가는 USB 물방울 가습기 (화이트)",
-        spec: "거꾸로 솟는 물방울 · 800ml · 무드등 3단계 · LED 시계 · C타입 USB",
-        discount: "",
-        salePrice: "22,900원",
-        origPrice: "",
-        shipFree: true,
-        benefit: "평일 오후 11시 이전 결제 시 당일출고 · KC 안전인증",
-        flag: "",
-        url: "https://link.catchsell.co.kr/69qAsuNI"
-      },
-      {
-        code: "NO. 05",
-        no: "05",
-        category: "FOOD & GROCERY",
-        image: "no05.jpg",
-        title: "[밥도둑] 국내산 순살 가리비장 300g",
-        spec: "완도산 국내산 가리비(41.8%) 순살만 · 매콤달콤 간장소스 · 300g 1통",
-        discount: "",
-        salePrice: "7,900원",
-        origPrice: "",
-        shipFee: "3,500원",
-        shipNote: "2통 이상 묶음배송 가능",
-        benefit: "영업일 1~3일 발송 · 냉장 6일 / 냉동 1년",
-        flag: "오늘 가장 많이 보는 상품",
-        url: "https://link.catchsell.co.kr/-QnI6kdL"
-      },
-      {
-        code: "NO. 04",
-        no: "04",
-        category: "CAMERA & GADGET",
-        image: "no04.jpg",
-        title: "[엑스트라] 스냅-X12 미니 레트로 카메라",
-        spec: "약 41g · 1.54인치 IPS 화면 · 전면·후면 듀얼 렌즈 · 컬러 5가지",
-        discount: "",
-        salePrice: "34,800원",
-        origPrice: "",
-        shipFee: "3,500원",
-        shipNote: "한진택배",
-        benefit: "평일 오후 3시 이전 주문 시 당일출고",
-        flag: "",
-        url: "https://link.catchsell.co.kr/CjqE9P4C"
-      },
-      {
-        code: "NO. 03",
-        no: "03",
-        category: "FOOD & GROCERY",
-        image: "no03.jpg",
-        title: "[한정 수량] 소고기 쟁여놓기 구이용 1kg",
-        spec: "호주산 냉동 부채 200g×2팩 + 미국산 냉동 우삼겹 300g×2팩 · 4팩 소포장",
-        discount: "63%",
-        salePrice: "25,750원",
-        origPrice: "69,900원",
-        shipFee: "4,500원",
-        shipNote: "",
-        benefit: "평일 09:30 이전 주문 시 당일출고",
-        flag: "",
-        url: "https://link.catchsell.co.kr/7o1PcVGz"
-      },
-      {
-        code: "NO. 02",
-        no: "02",
-        category: "KITCHEN & LIVING",
-        image: "no02.jpg",
-        title: "도깨비방망이 헤리티지 프리미엄 1995 무선 핸드블렌더 (블랙)",
-        spec: "무선 6단계 속도조절 · 올스텐 304 다지기·비커·거품기 풀구성",
-        discount: "15%",
-        salePrice: "169,000원",
-        origPrice: "199,000원",
-        shipFree: true,
-        benefit: "평일 23시 이전 주문 시 당일출고",
-        flag: "",
-        url: "https://link.catchsell.co.kr/H7Q2Ak49"
-      },
-      {
-        code: "NO. 01",
-        no: "01",
-        category: "BATH & LIVING",
-        image: "prod_bodydryer.jpg",
-        title: "스탠드 발판 바디드라이기",
-        spec: "자동 ON/OFF · 발가락 바람세기 조절 · 분리 물세척",
-        discount: "51%",
-        salePrice: "79,000원",
-        origPrice: "160,000원",
-        shipFree: true,
-        benefit: "설치 없이 바로 사용 · 분리 세척 가능",
-        flag: "",
-        url: "https://link.catchsell.co.kr/PxAyd5PS"
       }
     ];
 
@@ -1268,50 +922,6 @@
       : PRODUCTS;
 
     const list = document.getElementById("product-list");
-    const coupangList = document.getElementById("coupang-list");
-    const coupangHead = document.getElementById("coupang-head");
-    const pickHead = document.getElementById("pick-head");
-
-    // 생활 꿀템 카드 — 기존 카드(.item)와 같은 모양에 순위·리뷰 배지, 결제 안내 줄은 뺀다.
-    const coupangCards = COUPANG_ITEMS.map((p, i) => `
-      <a class="item" href="${p.url}" target="_blank" rel="noopener noreferrer sponsored" data-no="${p.id}" data-pos="${i + 1}">
-        <div class="thumb">
-          <img src="${p.image}" alt="${p.title}" loading="eager" />
-          <span class="index-tag">${p.rank}</span>
-          ${p.flag ? `<span class="flag"><i></i>${p.flag}</span>` : ""}
-        </div>
-        <div class="info">
-          <div class="cat">${p.category}</div>
-          <h2 class="name">${formatTitle(p.title)}</h2>
-          <p class="spec">${formatSegments(p.spec)}</p>
-          <div class="price-line">
-            <span class="rate">${p.discount}</span>
-            <span class="sale">${p.salePrice}</span>
-            <span class="orig">${p.origPrice}</span>
-          </div>
-          <div class="ship-row free"><span class="k">배송비</span><span class="v">${p.ship}</span><span class="n">쿠폰가 기준</span></div>
-          <div class="cta">
-            <span>상품 자세히 보기</span>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <p class="benefit">${formatSegments(p.benefit)}</p>
-        </div>
-      </a>
-    `).join("");
-    coupangList.innerHTML = coupangCards;
-    if (CTX.no) {
-      // 오래된 캐치셀 링크(?no=NN)는 그 상품이 최상단이어야 하므로 생활 꿀템 섹션을 접는다.
-      coupangHead.hidden = true;
-      coupangList.hidden = true;
-      pickHead.hidden = true;
-    }
-    coupangList.addEventListener("click", (e) => {
-      const a = e.target.closest ? e.target.closest("a.item") : null;
-      if (!a || !a.dataset.no) return;
-      todayMagamTrack("lp_product_click", { no: a.dataset.no, pos: Number(a.dataset.pos) || 0 });
-    });
 
     function shipRow(p) {
       if (p.shipFree) {
@@ -1387,21 +997,15 @@
       const viewRows = Object.keys(views).length
         ? Object.keys(views).map((s) => `<div>유입 ${s} — 방문 ${views[s]}회</div>`).join("")
         : "<div>아직 기록이 없습니다.</div>";
-      const clickRows = COUPANG_ITEMS.map((p) => `<div>꿀템 ${p.rank} ${p.title.split(" (")[0]} — ${clicks[p.id] || 0}회</div>`).join("")
-        + PRODUCTS.map((p) => `<div>NO. ${p.no} — ${clicks[p.no] || 0}회</div>`).join("");
+      const clickRows = PRODUCTS.map((p) => `<div>NO. ${p.no} — ${clicks[p.no] || 0}회</div>`).join("");
       const when = lastAt ? new Date(lastAt).toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }) : "";
       const box = document.createElement("section");
       box.className = "dbg";
       box.innerHTML = `<h2>Link Log (this device)</h2>${viewRows}${clickRows}`
         + `<p class="dbg-note">지금 접속: ${CTX.source}${CTX.no ? " · NO. " + CTX.no : ""}${when ? " · 최근 기록 " + when : ""}</p>`
-        + `<p class="dbg-note">이 기록은 이 브라우저에만 남습니다. 전체 유입·클릭은 쿠팡 파트너스·캐치셀 통계로 확인하세요.</p>`;
+        + `<p class="dbg-note">이 기록은 이 브라우저에만 남습니다. 전체 유입·클릭은 쿠팡 파트너스 통계로 확인하세요.</p>`;
       document.querySelector(".shell").insertBefore(box, document.querySelector(".footer"));
     }
-
-    const d = new Date();
-    const mm = String(d.getMonth() + 1).padStart(2, "0");
-    const dd = String(d.getDate()).padStart(2, "0");
-    document.getElementById("today-date").textContent = `${d.getFullYear()}.${mm}.${dd}`;
   </script>
 </body>
 </html>
