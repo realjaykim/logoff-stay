@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>일상로그아웃 · 오늘 밤, 일상에서 로그아웃</title>
-  <meta name="description" content="퇴근하고 바로 떠나고 싶은 날, 지금 바로 떠날 수 있는 숙소 특가만 골라 담은 일상로그아웃. 강원 정선 하이캐슬리조트를 시작으로 새로운 숙소 특가를 소개해요." />
+  <meta name="description" content="퇴근하고 바로 떠나고 싶은 날, 지금 바로 떠날 수 있는 숙소 특가만 골라 담은 일상로그아웃. 강원 양양 디그니티호텔, 강원 정선 하이캐슬리조트 같은 새로운 숙소 특가를 소개해요." />
   <link rel="canonical" href="https://realjaykim.github.io/logoff-stay/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="일상로그아웃" />
   <meta property="og:title" content="일상로그아웃 · 오늘 밤, 일상에서 로그아웃" />
   <meta property="og:description" content="지금 바로 떠날 수 있는 숙소 특가만 골랐어요" />
   <meta property="og:url" content="https://realjaykim.github.io/logoff-stay/" />
-  <meta property="og:image" content="https://realjaykim.github.io/logoff-stay/tr01.jpg" />
+  <meta property="og:image" content="https://realjaykim.github.io/logoff-stay/tr02.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -566,7 +566,7 @@
             <path d="M20 20l-3.6-3.6"></path>
           </svg>
           <input class="search-input" id="search-input" type="search" inputmode="search" enterkeyhint="search"
-                 placeholder="예: 01, 정선, 스키장" aria-label="번호, 지역, 숙소명 검색" />
+                 placeholder="예: 양양, 낙산, 디그니티" aria-label="번호, 지역, 숙소명 검색" />
           <button class="search-clear" id="search-clear" type="button" aria-label="검색어 지우기" hidden>
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
               <path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
@@ -586,10 +586,27 @@
 
       <div class="list-head">
         <h2 class="list-title">숙소 특가</h2>
-        <span class="list-count" id="result-count" aria-live="polite">1곳</span>
+        <span class="list-count" id="result-count" aria-live="polite">2곳</span>
       </div>
 
       <div class="list" id="stay-list">
+        <article class="stay-card" data-code="TR.02" data-region="강원" data-name="양양 디그니티호텔">
+          <a class="stay-media" href="https://link.coupang.com/a/jMMWMl2mkK" target="_blank" rel="noopener noreferrer"
+             data-stay-link="tr02" aria-label="양양 디그니티호텔 쿠팡 트래블에서 요금 보기">
+            <img src="tr02.jpg" width="960" height="600" alt="눈 내린 겨울 바다 해변 풍경, 분위기 참고용 무료 스톡 사진" />
+            <span class="badge-stay">TR.02 · 강원 양양</span>
+            <span class="photo-note">실제 객실 사진 아님</span>
+          </a>
+          <div class="stay-body">
+            <div class="stay-info">
+              <h3 class="stay-name">양양 디그니티호텔 <span class="nw">(낙산해수욕장 도보 1분)</span></h3>
+              <p class="stay-sum">전 객실 스위트룸 · <strong class="stay-price">1월 주중 59,500원~</strong> · 와우회원 15% 할인</p>
+              <p class="stay-sum">최대 8인 펜트하우스 · 스파룸 보유 · 1/4 체크인 1/1까지 무료취소</p>
+            </div>
+            <a class="stay-cta" href="https://link.coupang.com/a/jMMWMl2mkK" target="_blank" rel="noopener noreferrer"
+               data-stay-link="tr02">쿠팡 트래블에서 요금 보기 →</a>
+          </div>
+        </article>
         <article class="stay-card" data-code="TR.01" data-region="강원" data-name="하이캐슬리조트">
           <a class="stay-media" href="https://link.coupang.com/a/jKDHHRVcaG" target="_blank" rel="noopener noreferrer"
              data-stay-link="tr01" aria-label="하이캐슬리조트 쿠팡 트래블에서 요금 보기">
@@ -631,14 +648,16 @@
   <script>
     /* ── 바꿀 값은 이 블록에서만 ─────────────────────────────────────────
        1) SOCIAL_HANDLE     : 확정된 인스타 핸들로 바꾸면 히어로·푸터 표시와 링크가 함께 바뀝니다.
-       2) PARTNER_LINKS.tr01: 쿠팡파트너스 채널 아이디 logoffstay로 발급한 단축링크(2026-12-25).
+       2) PARTNER_LINKS.tr01/tr02: 쿠팡파트너스 채널 아이디 logoffstay로 발급한 단축링크(tr01 2026-12-25 · tr02 2026-12-26).
                               카드 링크가 이 주소로 연결됩니다.
        ─────────────────────────────────────────────────────────────────── */
     const SOCIAL_HANDLE = "logoff_stay";
     const PARTNER_LINKS = {
+      tr02: "https://link.coupang.com/a/jMMWMl2mkK",
       tr01: "https://link.coupang.com/a/jKDHHRVcaG"
     };
     const FALLBACK_LINKS = {
+      tr02: "https://trip.coupang.com/tp/products/10000000551604",
       tr01: "https://travel.coupang.com/tp/products/100000001928"
     };
     const REGION_WORDS = ["강원", "서울", "부산", "제주", "해외"];
