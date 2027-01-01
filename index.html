@@ -11,7 +11,7 @@
   <meta property="og:title" content="일상로그아웃 · 오늘 밤, 일상에서 로그아웃" />
   <meta property="og:description" content="지금 바로 떠날 수 있는 숙소 특가만 골랐어요" />
   <meta property="og:url" content="https://realjaykim.github.io/logoff-stay/" />
-  <meta property="og:image" content="https://realjaykim.github.io/logoff-stay/tr07.jpg" />
+  <meta property="og:image" content="https://realjaykim.github.io/logoff-stay/tr09.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -588,10 +588,27 @@
 
       <div class="list-head">
         <h2 class="list-title">숙소 특가</h2>
-        <span class="list-count" id="result-count" aria-live="polite">8곳</span>
+        <span class="list-count" id="result-count" aria-live="polite">9곳</span>
       </div>
 
-      <div class="list" id="stay-list">
+            <div class="list" id="stay-list">
+        <article class="stay-card" data-code="TR.09" data-region="제주" data-name="에벤에셀 제주 함덕호텔">
+          <a class="stay-media" href="https://link.coupang.com/a/jW2kBAYEMK" target="_blank" rel="noopener noreferrer"
+             data-stay-link="tr09" aria-label="제주 함덕 에벤에셀 호텔 쿠팡 트래블에서 요금 보기">
+            <img src="tr09.jpg" width="960" height="600" alt="제주 함덕 해변과 에메랄드빛 바다 풍경, 분위기 참고용 무료 스톡 사진" />
+            <span class="badge-stay">TR.09 · 제주 함덕</span>
+            <span class="photo-note">실제 객실 사진 아님</span>
+          </a>
+          <div class="stay-body">
+            <div class="stay-info">
+              <h3 class="stay-name">에벤에셀 제주 함덕호텔 <span class="nw">(함덕해변 도보 4분 · 여기어때 9.0·리뷰 742)</span></h3>
+              <p class="stay-sum"><span class="nw">여기어때 1/9~10 성인 2인 스탠다드 마운틴 <strong class="stay-price">50,000원~</strong> ·</span> <span class="nw">쿠팡트래블 노출가 78,557원~</span></p>
+              <p class="stay-sum"><span class="nw">단점: 가장 저렴한 객실은 마운틴뷰(바다 안 보임) ·</span> <span class="nw">치약·칫솔 유료 ·</span> <span class="nw">주차장이 좁다는 후기 ·</span> <span class="nw">무료취소 1/6 15:00까지</span></p>
+            </div>
+            <a class="stay-cta" href="https://link.coupang.com/a/jW2kBAYEMK" target="_blank" rel="noopener noreferrer"
+               data-stay-link="tr09">쿠팡 트래블에서 요금 보기 →</a>
+          </div>
+        </article>
         <article class="stay-card" data-code="TR.07" data-region="강원" data-name="UH 플랫 더 속초">
           <a class="stay-media" href="https://link.coupang.com/a/jUkBBsLHUa" target="_blank" rel="noopener noreferrer"
              data-stay-link="tr07" aria-label="속초 UH 플랫 더 속초 쿠팡 트래블에서 요금 보기">
@@ -752,11 +769,12 @@
   <script>
     /* ── 바꿀 값은 이 블록에서만 ─────────────────────────────────────────
        1) SOCIAL_HANDLE     : 확정된 인스타 핸들로 바꾸면 히어로·푸터 표시와 링크가 함께 바뀝니다.
-       2) PARTNER_LINKS.tr01/tr02/tr03/tr04/tr05/tr06/tr07/tr08: 쿠팡파트너스 채널 아이디 logoffstay로 발급한 단축링크(tr01 2026-12-25 · tr02 2026-12-26 · tr03 2026-12-27 · tr04 2026-12-28 · tr05 2026-12-29 · tr06 2026-12-30 · tr07 2026-12-31 속초 · tr08 2026-12-31 오사카).
+       2) PARTNER_LINKS.tr01/tr02/tr03/tr04/tr05/tr06/tr07/tr08/tr09: 쿠팡파트너스 채널 아이디 logoffstay로 발급한 단축링크(tr01 2026-12-25 · tr02 2026-12-26 · tr03 2026-12-27 · tr04 2026-12-28 · tr05 2026-12-29 · tr06 2026-12-30 · tr07 2026-12-31 속초 · tr08 2026-12-31 오사카 · tr09 2027-01-01 제주 함덕).
                               카드 링크가 이 주소로 연결됩니다.
        ─────────────────────────────────────────────────────────────────── */
     const SOCIAL_HANDLE = "logoff_stay";
     const PARTNER_LINKS = {
+      tr09: "https://link.coupang.com/a/jW2kBAYEMK",
       tr07: "https://link.coupang.com/a/jUkBBsLHUa",
       tr08: "https://link.coupang.com/a/jUrvK6lx6q",
       tr06: "https://link.coupang.com/a/jTyuBfRinI",
@@ -767,6 +785,7 @@
       tr01: "https://link.coupang.com/a/jKDHHRVcaG"
     };
     const FALLBACK_LINKS = {
+      tr09: "https://trip.coupang.com/tp/products/30000002076344",
       tr07: "https://trip.coupang.com/tp/products/30000010124242",
       tr08: "https://trip.coupang.com/tp/products/30000002407763",
       tr06: "https://trip.coupang.com/tp/products/30000002052667",
